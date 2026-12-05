@@ -79,7 +79,8 @@ laplaya_club/
 ├── public/
 │   └── assets/
 │       └── img/
-│           └── logo.png                # Logotipo oficial (favicon, header, rodapé)
+│           ├── logo.png                # Logotipo oficial (favicon, header, rodapé)
+│           └── og-image.jpg            # Imagem de compartilhamento 1200x630 (WhatsApp, Facebook, etc.)
 ├── src/
 │   ├── components/                     # Markup de cada seção (+ init da interatividade)
 │   │   ├── Arena.js                    # Abas de modalidades e cards de serviços
