@@ -43,12 +43,12 @@ export function initWhatsAppWidget() {
   const toggleBtn = wrapper?.querySelector('.whatsapp-btn');
   if (!wrapper || !popover) return;
 
-  const setOpen = (open) => {
+  const setOpen = open => {
     popover.classList.toggle('active', open);
     toggleBtn?.setAttribute('aria-expanded', String(open));
   };
 
-  wrapper.addEventListener('click', (e) => {
+  wrapper.addEventListener('click', e => {
     const target = e.target.closest('[data-action]');
     if (!target) return;
     if (target.dataset.action === 'toggle-whatsapp') {
@@ -61,10 +61,10 @@ export function initWhatsAppWidget() {
   });
 
   // Fecha ao clicar fora ou com Esc
-  document.addEventListener('click', (e) => {
+  document.addEventListener('click', e => {
     if (!wrapper.contains(e.target)) setOpen(false);
   });
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && popover.classList.contains('active')) {
       setOpen(false);
       toggleBtn?.focus();

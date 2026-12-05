@@ -7,9 +7,27 @@ import { icon, renderImage } from '../utils/html.js';
 import { initTabs } from '../modules/tabs.js';
 
 const FEATURE_CARDS = [
-  { icon: 'user-graduate', title: 'Aulas de Futevôlei', text: 'Professores dedicados para te orientar desde os primeiros toques na bola até técnicas avançadas de jogo.', cta: 'Agendar Aula Experimental', preset: 'Futevôlei' },
-  { icon: 'clock', title: 'Locação Avulsa de Quadras', text: 'Monte o seu jogo de Beach Tennis, Futevôlei ou Vôlei de Praia. Reserve com rapidez no WhatsApp.', cta: 'Consultar Horários Disponíveis', preset: 'Locação Avulsa' },
-  { icon: 'umbrella-beach', title: 'Day Use', text: 'Passe o dia no clube jogando com os amigos, aproveitando a estrutura de areia e o gastronômico Na Areia Bar.', cta: 'Saber mais sobre Day Use', preset: 'Day Use' }
+  {
+    icon: 'user-graduate',
+    title: 'Aulas de Futevôlei',
+    text: 'Professores dedicados para te orientar desde os primeiros toques na bola até técnicas avançadas de jogo.',
+    cta: 'Agendar Aula Experimental',
+    preset: 'Futevôlei'
+  },
+  {
+    icon: 'clock',
+    title: 'Locação Avulsa de Quadras',
+    text: 'Monte o seu jogo de Beach Tennis, Futevôlei ou Vôlei de Praia. Reserve com rapidez no WhatsApp.',
+    cta: 'Consultar Horários Disponíveis',
+    preset: 'Locação Avulsa'
+  },
+  {
+    icon: 'umbrella-beach',
+    title: 'Day Use',
+    text: 'Passe o dia no clube jogando com os amigos, aproveitando a estrutura de areia e o gastronômico Na Areia Bar.',
+    cta: 'Saber mais sobre Day Use',
+    preset: 'Day Use'
+  }
 ];
 
 function renderTabButton(sport, index) {
@@ -69,7 +87,8 @@ export function renderArena() {
         </div>
 
         <div class="arena-cards-grid">
-          ${FEATURE_CARDS.map(card => `
+          ${FEATURE_CARDS.map(
+            card => `
             <div class="arena-card">
               <div class="arena-card-icon">${icon(card.icon)}</div>
               <h3>${card.title}</h3>
@@ -77,7 +96,8 @@ export function renderArena() {
               <button type="button" class="card-link" data-action="reserve" data-preset="${card.preset}">
                 ${card.cta} ${icon('arrow-right')}
               </button>
-            </div>`).join('')}
+            </div>`
+          ).join('')}
         </div>
 
         <div class="reception-banner">

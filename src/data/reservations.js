@@ -21,21 +21,46 @@ export const REQUEST_TYPES = [
  * O preset define título e pré-seleção do formulário; '' obriga o usuário a escolher.
  */
 export const RESERVATION_PRESETS = {
-  'Geral':          { title: 'Agendar no La Playa Club',              service: '',               type: '' },
-  'Beach Tennis':   { title: 'Reservar Beach Tennis',                 service: 'Beach Tennis',   type: 'Locação de Horário de Quadra' },
-  'Futevôlei':      { title: 'Agendar Aula Experimental de Futevôlei', service: 'Futevôlei',      type: 'Aula Experimental de Futevôlei' },
-  'Vôlei de Praia': { title: 'Reservar Vôlei de Praia',               service: 'Vôlei de Praia', type: 'Locação de Horário de Quadra' },
-  'Locação Avulsa': { title: 'Locação Avulsa de Quadra',              service: '',               type: 'Locação de Horário de Quadra' },
-  'Day Use':        { title: 'Day Use no La Playa Club',              service: '',               type: 'Day Use' },
-  'Reserva no Bar': { title: 'Reserva de Mesa no Na Areia Bar',       service: 'Na Areia Bar',   type: 'Reserva de Mesa' }
+  'Geral': { title: 'Agendar no La Playa Club', service: '', type: '' },
+  'Beach Tennis': { title: 'Reservar Beach Tennis', service: 'Beach Tennis', type: 'Locação de Horário de Quadra' },
+  'Futevôlei': {
+    title: 'Agendar Aula Experimental de Futevôlei',
+    service: 'Futevôlei',
+    type: 'Aula Experimental de Futevôlei'
+  },
+  'Vôlei de Praia': {
+    title: 'Reservar Vôlei de Praia',
+    service: 'Vôlei de Praia',
+    type: 'Locação de Horário de Quadra'
+  },
+  'Locação Avulsa': { title: 'Locação Avulsa de Quadra', service: '', type: 'Locação de Horário de Quadra' },
+  'Day Use': { title: 'Day Use no La Playa Club', service: '', type: 'Day Use' },
+  'Reserva no Bar': { title: 'Reserva de Mesa no Na Areia Bar', service: 'Na Areia Bar', type: 'Reserva de Mesa' }
 };
 
 /** Mensagens rápidas do popover flutuante do WhatsApp. */
 export const QUICK_MESSAGES = [
-  { id: 'aula', label: '⚽ Agendar Aula de Futevôlei', message: 'Olá! Gostaria de agendar uma *Aula Experimental de Futevôlei* no La Playa Club. Quais os horários disponíveis?' },
-  { id: 'quadra', label: '⏳ Reservar Horário / Day Use', message: 'Olá! Gostaria de consultar os horários e valores para *Locação Avulsa de Quadra ou Day Use* pé na areia.' },
-  { id: 'bar', label: '🍹 Reservar Mesa / Na Areia Bar', message: 'Olá! Gostaria de informações sobre *Reserva de Mesa* no Na Areia Bar.' },
-  { id: 'evento', label: '🎂 Eventos e Festas Privadas', message: 'Olá! Gostaria de um orçamento para um *Evento Privado / Aniversário* no La Playa Club.' }
+  {
+    id: 'aula',
+    label: '⚽ Agendar Aula de Futevôlei',
+    message:
+      'Olá! Gostaria de agendar uma *Aula Experimental de Futevôlei* no La Playa Club. Quais os horários disponíveis?'
+  },
+  {
+    id: 'quadra',
+    label: '⏳ Reservar Horário / Day Use',
+    message: 'Olá! Gostaria de consultar os horários e valores para *Locação Avulsa de Quadra ou Day Use* pé na areia.'
+  },
+  {
+    id: 'bar',
+    label: '🍹 Reservar Mesa / Na Areia Bar',
+    message: 'Olá! Gostaria de informações sobre *Reserva de Mesa* no Na Areia Bar.'
+  },
+  {
+    id: 'evento',
+    label: '🎂 Eventos e Festas Privadas',
+    message: 'Olá! Gostaria de um orçamento para um *Evento Privado / Aniversário* no La Playa Club.'
+  }
 ];
 
 export function buildReservationMessage({ service, type, name }) {
@@ -45,9 +70,11 @@ export function buildReservationMessage({ service, type, name }) {
     `🎾 *Modalidade/Serviço:* ${service}`
   ];
   if (name) lines.push(`👤 *Meu Nome:* ${name}`);
-  lines.push(type === 'Reserva de Mesa'
-    ? 'Como funciona a reserva e quais datas estão disponíveis?'
-    : 'Como funcionam os horários e valores disponíveis?');
+  lines.push(
+    type === 'Reserva de Mesa'
+      ? 'Como funciona a reserva e quais datas estão disponíveis?'
+      : 'Como funcionam os horários e valores disponíveis?'
+  );
   return lines.join('\n');
 }
 

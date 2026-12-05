@@ -31,7 +31,7 @@
 
 .btn-primary {
   background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy-dark) 100%);
-  color: #FFFFFF;
+  color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -42,7 +42,7 @@
 
 .btn-solar {
   background: linear-gradient(135deg, var(--sunset-coral) 0%, var(--sunset-orange) 100%);
-  color: #FFFFFF;
+  color: #ffffff;
   box-shadow: var(--shadow-coral);
 }
 
@@ -65,24 +65,24 @@
 .btn-outline-glass {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(12px);
-  color: #FFFFFF;
+  color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .btn-outline-glass:hover {
   background: rgba(255, 255, 255, 0.22);
-  border-color: #FFFFFF;
+  border-color: #ffffff;
 }
 
 .btn-outline-light {
   background: transparent;
-  color: #FFFFFF;
+  color: #ffffff;
   border: 1px solid var(--border-glass);
 }
 
 .btn-outline-light:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: #FFFFFF;
+  border-color: #ffffff;
 }
 
 .btn-large {
@@ -93,7 +93,6 @@
 .btn-full {
   width: 100%;
 }
-
 
 /* --------------------------------------------------------------------------
    2. FLOATING WHATSAPP & BACK TO TOP WIDGETS
@@ -110,7 +109,7 @@
   height: 62px;
   border-radius: 50%;
   background-color: var(--whatsapp-green);
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 2rem;
   display: flex;
   align-items: center;
@@ -137,7 +136,8 @@
 }
 
 @keyframes ping {
-  75%, 100% {
+  75%,
+  100% {
     transform: scale(1.5);
     opacity: 0;
   }
@@ -148,7 +148,7 @@
   bottom: 80px;
   right: 0;
   width: 320px;
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
@@ -162,13 +162,19 @@
 }
 
 @keyframes popoverUp {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .popover-header {
   background: var(--navy-dark);
-  color: #FFFFFF;
+  color: #ffffff;
   padding: 1rem 1.25rem;
   display: flex;
   align-items: center;
@@ -213,19 +219,19 @@
   position: absolute;
   top: 0.8rem;
   right: 1rem;
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 1.5rem;
 }
 
 .popover-body {
   padding: 1.25rem;
-  background: #F0F4F8;
+  background: #f0f4f8;
 }
 
 .popover-body p {
   font-size: 0.88rem;
   color: var(--navy-dark);
-  background: #FFFFFF;
+  background: #ffffff;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
   margin-bottom: 1rem;
@@ -241,7 +247,7 @@
 .popover-options button {
   text-align: left;
   padding: 0.65rem 0.9rem;
-  background: #FFFFFF;
+  background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: var(--radius-sm);
   font-size: 0.85rem;
@@ -283,10 +289,9 @@
 
 .back-to-top:hover {
   background: var(--sunset-coral);
-  color: #FFFFFF;
+  color: #ffffff;
   transform: translateY(-3px);
 }
-
 
 /* --------------------------------------------------------------------------
    3. MODALS SYSTEM
@@ -315,7 +320,7 @@
 }
 
 .modal-container {
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: var(--radius-lg);
   padding: 2.5rem;
   width: 100%;
@@ -415,7 +420,7 @@
 .form-control:focus {
   outline: none;
   border-color: var(--sunset-coral);
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 0 0 0 4px rgba(255, 107, 74, 0.15);
 }
 

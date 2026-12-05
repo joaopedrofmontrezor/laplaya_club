@@ -5,9 +5,8 @@ import { MENU_CATEGORIES } from '../data/menu.js';
 import { SERVICE_OPTIONS, REQUEST_TYPES } from '../data/reservations.js';
 import { icon, escapeHtml } from '../utils/html.js';
 
-const options = (list) => list
-  .map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`)
-  .join('');
+const options = list =>
+  list.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
 
 function modalShell({ id, titleId, large = false, content }) {
   return `
@@ -73,25 +72,33 @@ function renderMenuModal() {
       </div>
 
       <div class="menu-tabs" role="tablist" aria-label="Categorias do cardápio">
-        ${MENU_CATEGORIES.map((cat, i) => `
+        ${MENU_CATEGORIES.map(
+          (cat, i) => `
           <button type="button" class="menu-tab-btn${i === 0 ? ' active' : ''}" role="tab"
             id="tabbtn-${cat.id}" data-menutab="${cat.id}" aria-controls="${cat.id}"
-            aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${cat.label}</button>`).join('')}
+            aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${cat.label}</button>`
+        ).join('')}
       </div>
 
       <div class="menu-tab-content">
-        ${MENU_CATEGORIES.map((cat, i) => `
+        ${MENU_CATEGORIES.map(
+          (cat, i) => `
           <div class="menu-pane${i === 0 ? ' active' : ''}" id="${cat.id}" role="tabpanel" aria-labelledby="tabbtn-${cat.id}"${i === 0 ? '' : ' hidden'}>
             <div class="menu-items-grid">
-              ${cat.items.map(item => `
+              ${cat.items
+                .map(
+                  item => `
                 <div class="menu-item-card">
                   <div class="menu-item-info">
                     <h5>${escapeHtml(item.name)}${item.badge ? ` <span class="badge-star">${escapeHtml(item.badge)}</span>` : ''}</h5>
                     <p>${escapeHtml(item.description)}</p>
                   </div>
-                </div>`).join('')}
+                </div>`
+                )
+                .join('')}
             </div>
-          </div>`).join('')}
+          </div>`
+        ).join('')}
       </div>
 
       <div class="modal-footer text-center">

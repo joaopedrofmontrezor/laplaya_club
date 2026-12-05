@@ -3,11 +3,11 @@
    ========================================================================== */
 .bar-section {
   background-color: var(--navy-dark);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .bar-section .section-title {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .bar-section .section-subtitle {
@@ -67,7 +67,6 @@
 .bar-cta-wrapper {
   margin-top: 1.5rem;
 }
-
 
 .bar-cta-center {
   display: flex;

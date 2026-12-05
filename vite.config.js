@@ -9,12 +9,14 @@ function prerenderApp() {
   let server;
   return {
     name: 'prerender-app',
-    configureServer(s) { server = s; },
+    configureServer(s) {
+      server = s;
+    },
     async transformIndexHtml(html) {
-      const mod = server
-        ? await server.ssrLoadModule('/src/render.js')
-        : await import('./src/render.js');
-      return html.replace('<div id="app"></div>', `<div id="app">${mod.renderApp()}</div>`);
+      const mod = server ? await server.ssrLoadModule('/src/render.js') : await import('./src/render.js');
+      const mountPoint = /<div id="app">\s*<\/div>/;
+      if (!mountPoint.test(html)) throw new Error('index.html precisa conter <div id="app"></div> vazio');
+      return html.replace(mountPoint, `<div id="app">${mod.renderApp()}</div>`);
     }
   };
 }
@@ -31,8 +33,7 @@ function preloadFonts() {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
-        const fonts = Object.keys(ctx.bundle || {})
-          .filter(file => /-latin-wght-normal-[\w-]+\.woff2$/.test(file));
+        const fonts = Object.keys(ctx.bundle || {}).filter(file => /-latin-wght-normal-[\w-]+\.woff2$/.test(file));
         return fonts.map(file => ({
           tag: 'link',
           attrs: { rel: 'preload', href: `/${file}`, as: 'font', type: 'font/woff2', crossorigin: '' },

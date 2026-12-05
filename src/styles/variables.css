@@ -3,36 +3,37 @@
    ========================================================================== */
 :root {
   /* Brand Palette */
-  --navy-dark: #0A192F;
+  --navy-dark: #0a192f;
   --navy-base: #112240;
-  --navy-card: #1B2B48;
+  --navy-card: #1b2b48;
   --navy-light: #233554;
-  
-  --sand-gold: #E6C280;
-  --sand-light: #F7E7CE;
-  --sand-dark: #C49746;
-  
-  --sunset-coral: #FF6B4A;
-  --sunset-coral-hover: #E0533C;
-  --sunset-orange: #FF8A50;
-  --sunset-gold: #FFC107;
-  
-  --bg-light: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --text-dark: #0F172A;
-  --text-muted: #64748B;
-  --text-light: #F1F5F9;
-  
+
+  --sand-gold: #e6c280;
+  --sand-light: #f7e7ce;
+  --sand-dark: #c49746;
+
+  --sunset-coral: #ff6b4a;
+  --sunset-coral-hover: #e0533c;
+  --sunset-orange: #ff8a50;
+  --sunset-gold: #ffc107;
+
+  --bg-light: #f8fafc;
+  --bg-card: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #f1f5f9;
+
   /* Status & Accents */
-  --whatsapp-green: #25D366;
-  --whatsapp-hover: #1EBE5A;
+  --whatsapp-green: #25d366;
+  --whatsapp-hover: #1ebe5a;
   --border-glass: rgba(255, 255, 255, 0.15);
   --border-light: rgba(226, 182, 89, 0.25);
-  
+
   /* Typography */
   --font-heading: 'Montserrat Variable', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-  
+  --font-body:
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+
   /* Elevations & Shadows */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 10px 30px rgba(10, 25, 47, 0.12);

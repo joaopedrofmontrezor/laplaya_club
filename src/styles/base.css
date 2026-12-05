@@ -1,7 +1,9 @@
 /* ==========================================================================
    BASE RESETS & TYPOGRAPHY
    ========================================================================== */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -23,7 +25,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-img, video {
+img,
+video {
   max-width: 100%;
   height: auto;
   display: block;
@@ -39,7 +42,10 @@ ul {
   list-style: none;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
   font-size: inherit;
 }
@@ -63,7 +69,7 @@ button {
 
 /* Gradient Texts */
 .gradient-text-sand {
-  background: linear-gradient(135deg, #FFE5B4 0%, var(--sand-gold) 50%, #FFB74D 100%);
+  background: linear-gradient(135deg, #ffe5b4 0%, var(--sand-gold) 50%, #ffb74d 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -100,7 +106,9 @@ button {
 }
 
 /* Image Fallback System */
-.img-fallback, .img-fallback-sport, .img-fallback-bar {
+.img-fallback,
+.img-fallback-sport,
+.img-fallback-bar {
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -110,12 +118,14 @@ button {
   position: relative;
 }
 
-.img-fallback::after, .img-fallback-sport::after, .img-fallback-bar::after {
+.img-fallback::after,
+.img-fallback-sport::after,
+.img-fallback-bar::after {
   content: 'La Playa Club & Na Areia Bar';
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.1rem;
-  color: #FFFFFF;
+  color: #ffffff;
   text-align: center;
   padding: 20px;
 }
@@ -145,7 +155,7 @@ main:focus {
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-sm);
   background: var(--sunset-coral);
-  color: #FFFFFF;
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -176,7 +186,9 @@ div.img-fallback-sport {
     scroll-behavior: auto;
   }
 
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

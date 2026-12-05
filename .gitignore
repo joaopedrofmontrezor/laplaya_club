@@ -19,3 +19,8 @@ Thumbs.db
 # Environment & Ide
 .vscode
 .idea
+
+# Testes
+playwright-report
+test-results
+blob-report
