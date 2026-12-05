@@ -6,17 +6,26 @@ import { test as base, expect } from '@playwright/test';
  * - Falha o teste se a página lançar erro de JavaScript.
  */
 export const test = base.extend({
-  page: async ({ page, baseURL }, use) => {
+  // Escolha de cookies já salva antes da visita: 'aceito' | 'recusado' | null (primeira visita).
+  // Padrão 'recusado' para o aviso não cobrir os botões nos outros testes.
+  consent: ['recusado', { option: true }],
+
+  page: async ({ page, baseURL, consent }, use) => {
     const errors = [];
     page.on('pageerror', err => errors.push(err.message));
     await page.route('**/*', route => (route.request().url().startsWith(baseURL) ? route.continue() : route.abort()));
-    await page.addInitScript(() => {
+    await page.addInitScript(choice => {
+      if (window !== window.top) return; // iframes (mapa) não interessam
+      if (choice && !sessionStorage.getItem('__consentSeeded')) {
+        localStorage.setItem('laplaya_consent', JSON.stringify({ analytics: choice === 'aceito', version: 1 }));
+        sessionStorage.setItem('__consentSeeded', '1');
+      }
       window.__opened = [];
       window.open = url => {
         window.__opened.push(url);
         return null;
       };
-    });
+    }, consent);
     await use(page);
     expect(errors, 'erros de JavaScript na página').toEqual([]);
   }

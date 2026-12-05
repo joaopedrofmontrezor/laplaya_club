@@ -18,11 +18,11 @@ test.describe('página', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
-  test('fontes e ícones vêm do próprio site', async ({ page }) => {
+  test('sem consentimento, nada é carregado de terceiros (fontes, ícones, GA, mapa)', async ({ page }) => {
     const external = [];
     page.on('request', req => {
       const url = req.url();
-      if (!url.startsWith('http://localhost') && !url.includes('google.com/maps')) external.push(url);
+      if (!url.startsWith('http://localhost')) external.push(url);
     });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);

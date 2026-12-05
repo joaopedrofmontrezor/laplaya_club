@@ -10,9 +10,11 @@
    - widget_whatsapp_aberto  { secao }
    - aba_modalidade          { modalidade }
    - link_externo            { destino: instagram_club | instagram_bar | google_maps | <host>, secao }
+   - consentimento           { escolha: aceito | recusado }
    ========================================================================== */
 import { inject, track as vercelTrack } from '@vercel/analytics';
 import { CONFIG } from '../config.js';
+import { getConsent, onConsentChange } from './consent.js';
 
 const isDev = import.meta.env?.DEV ?? false;
 
@@ -56,21 +58,29 @@ function trackOutboundLinks() {
   });
 }
 
+let ga4Loaded = false;
+
+/** Carrega o GA4. Só é chamado depois que o visitante aceita os cookies. */
 function loadGA4(id) {
+  window[`ga-disable-${id}`] = false;
+  if (ga4Loaded) {
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    return;
+  }
+  ga4Loaded = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
     window.dataLayer.push(arguments);
   };
-  // LGPD: sem cookies até o visitante consentir (aviso de cookies ainda não existe).
-  // O GA4 recebe só sinais anônimos (Consent Mode v2).
+  // Só análise: nenhum uso para anúncios
   window.gtag('consent', 'default', {
-    analytics_storage: 'denied',
+    analytics_storage: 'granted',
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied'
   });
   window.gtag('js', new Date());
-  window.gtag('config', id, { anonymize_ip: true });
+  window.gtag('config', id);
 
   const script = document.createElement('script');
   script.async = true;
@@ -78,9 +88,36 @@ function loadGA4(id) {
   document.head.appendChild(script);
 }
 
+/** Visitante recusou depois de ter aceitado: para o GA4 e apaga os cookies dele. */
+function disableGA4(id) {
+  window[`ga-disable-${id}`] = true;
+  if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: 'denied' });
+  const host = window.location.hostname;
+  const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
+  document.cookie
+    .split(';')
+    .map(c => c.split('=')[0].trim())
+    .filter(name => name === '_ga' || name.startsWith('_ga_'))
+    .forEach(name =>
+      domains.forEach(domain => {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+      })
+    );
+}
+
 export function initAnalytics() {
   const { vercel, ga4Id } = CONFIG.ANALYTICS;
   if (vercel) inject({ mode: isDev ? 'development' : 'production', debug: false });
-  if (ga4Id) loadGA4(ga4Id);
+
+  if (ga4Id) {
+    // LGPD: o GA4 (com cookies) só é carregado depois do "Aceitar"
+    if (getConsent() === 'aceito') loadGA4(ga4Id);
+    onConsentChange(choice => {
+      // Taxa de aceite, medida sem cookies (Vercel)
+      track('consentimento', { escolha: choice });
+      if (choice === 'aceito') loadGA4(ga4Id);
+      else disableGA4(ga4Id);
+    });
+  }
   trackOutboundLinks();
 }

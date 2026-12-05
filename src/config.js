@@ -37,7 +37,7 @@ export const CONFIG = {
     vercel: true,
     // Google Analytics 4 (opcional): cole o ID "G-XXXXXXXXXX" para ativar.
     // Começa com consentimento negado (sem cookies) até existir o aviso de LGPD.
-    ga4Id: null
+    ga4Id: 'G-WRSSK9F1LY'
   },
 
   // Fotos do site. Deixe null enquanto a foto não existir em /public/assets/img:
