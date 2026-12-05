@@ -61,6 +61,11 @@ export function renderFooter() {
           <div class="footer-legal">
             <span>&copy; <span id="current-year">${new Date().getFullYear()}</span> La Playa Club & Na Areia Bar. Todos os direitos reservados.</span>
             <span class="footer-cnpj">CNPJ: ${CONFIG.CNPJ} | ${CONFIG.COMPANY_NAME}</span>
+            <span class="footer-privacy">
+              <button type="button" class="footer-link-btn" data-action="open-modal" data-modal="modal-privacy">Política de Privacidade</button>
+              <span aria-hidden="true">·</span>
+              <button type="button" class="footer-link-btn" data-action="cookie-preferences">Preferências de cookies</button>
+            </span>
           </div>
         </div>
       </div>

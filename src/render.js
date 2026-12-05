@@ -12,6 +12,8 @@ import { renderLocation } from './components/Location.js';
 import { renderFooter } from './components/Footer.js';
 import { renderModals } from './components/Modals.js';
 import { renderWhatsAppWidget } from './components/WhatsAppWidget.js';
+import { renderCookieBanner } from './components/CookieBanner.js';
+import { renderPrivacyModal } from './components/PrivacyPolicy.js';
 import { resetIconSprite, renderIconSprite } from './utils/html.js';
 
 export function renderApp() {
@@ -27,7 +29,9 @@ export function renderApp() {
     '</main>',
     renderFooter(),
     renderModals(),
-    renderWhatsAppWidget()
+    renderPrivacyModal(),
+    renderWhatsAppWidget(),
+    renderCookieBanner()
   ].join('');
   // O sprite vem por último: só agora sabemos quais ícones foram usados.
   return html + renderIconSprite();

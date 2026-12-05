@@ -8,7 +8,7 @@ import { icon, escapeHtml } from '../utils/html.js';
 const options = list =>
   list.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
 
-function modalShell({ id, titleId, large = false, content }) {
+export function modalShell({ id, titleId, large = false, content }) {
   return `
     <div class="modal-backdrop" id="${id}" role="dialog" aria-modal="true" aria-labelledby="${titleId}" hidden>
       <div class="modal-container${large ? ' modal-large' : ''}">

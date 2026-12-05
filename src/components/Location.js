@@ -63,21 +63,41 @@ export function renderLocation() {
           </div>
 
           <div class="location-map-card">
-            <div class="map-wrapper">
-              <iframe
-                title="Mapa de localização do La Playa Club"
-                src="${CONFIG.GOOGLE_MAPS_EMBED}"
-                width="100%"
-                height="100%"
-                style="border:0;"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-              </iframe>
+            <div class="map-wrapper" id="map-wrapper" data-map-src="${CONFIG.GOOGLE_MAPS_EMBED}">
+              <div class="map-placeholder">
+                ${icon('map')}
+                <p>O mapa é carregado do Google Maps, que pode gravar cookies próprios.</p>
+                <button type="button" class="btn btn-primary" data-action="load-map">
+                  ${icon('location-dot')} Mostrar mapa
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
   `;
+}
+
+/** Carrega o mapa do Google só quando o visitante pede ou aceita cookies. */
+export function initLocationMap({ autoload = false } = {}) {
+  const wrapper = document.getElementById('map-wrapper');
+  if (!wrapper) return;
+
+  const load = () => {
+    if (wrapper.querySelector('iframe')) return;
+    const iframe = document.createElement('iframe');
+    iframe.title = 'Mapa de localização do La Playa Club';
+    iframe.src = wrapper.dataset.mapSrc;
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.allowFullscreen = true;
+    wrapper.replaceChildren(iframe);
+  };
+
+  wrapper.addEventListener('click', e => {
+    if (e.target.closest('[data-action="load-map"]')) load();
+  });
+  if (autoload) load();
+  return load;
 }

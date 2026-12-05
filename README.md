@@ -150,7 +150,9 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 Configuração em `CONFIG.ANALYTICS` (`src/config.js`); código em `src/modules/analytics.js`.
 
 - **Vercel Web Analytics** (padrão): sem cookies, sem aviso de LGPD. Precisa ser ativado uma vez em *Vercel → projeto → Analytics → Enable*.
-- **Google Analytics 4** (opcional): preencha `ga4Id: 'G-XXXXXXXXXX'`. Começa com Consent Mode v2 negado (sem cookies) até existir um aviso de cookies.
+- **Google Analytics 4** (`G-WRSSK9F1LY`): **só é carregado depois que o visitante clica em Aceitar** no aviso de cookies (LGPD). Quem recusa não envia nada ao Google; quem muda de ideia em *Preferências de cookies* (rodapé) tem o GA desligado e os cookies `_ga` apagados.
+- **Aviso de cookies e Política de Privacidade**: `src/components/CookieBanner.js`, `src/components/PrivacyPolicy.js` e `src/modules/consent.js`. A escolha fica no `localStorage` (`laplaya_consent`); para pedir de novo a todos, aumente `POLICY_VERSION`.
+- **Mapa do Google**: só carrega ao clicar em *Mostrar mapa* ou após o aceite, porque o Google Maps grava cookies próprios.
 
 | Evento | Quando | Propriedades |
 | :--- | :--- | :--- |
@@ -159,6 +161,7 @@ Configuração em `CONFIG.ANALYTICS` (`src/config.js`); código em `src/modules/
 | `widget_whatsapp_aberto` | Abriu o botão flutuante | `secao` |
 | `aba_modalidade` | Trocou de modalidade na Arena | `modalidade` |
 | `link_externo` | Clicou em Instagram, Google Maps etc. | `destino`, `secao` |
+| `consentimento` | Escolheu no aviso de cookies (só Vercel) | `escolha` (aceito, recusado) |
 
 Nenhum dado pessoal (nome, empresa, telefone) é enviado. Isso é coberto por teste E2E.
 
