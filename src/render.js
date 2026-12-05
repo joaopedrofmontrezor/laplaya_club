@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Monta o HTML completo da página.
+   Usado no build (pré-renderização no index.html, ótimo para SEO e para o
+   primeiro carregamento) e como fallback no navegador.
+   ========================================================================== */
+import { renderHeader } from './components/Header.js';
+import { renderHero } from './components/Hero.js';
+import { renderArena } from './components/Arena.js';
+import { renderBar } from './components/Bar.js';
+import { renderEvents } from './components/Events.js';
+import { renderLocation } from './components/Location.js';
+import { renderFooter } from './components/Footer.js';
+import { renderModals } from './components/Modals.js';
+import { renderWhatsAppWidget } from './components/WhatsAppWidget.js';
+
+export function renderApp() {
+  return [
+    renderHeader(),
+    '<main id="conteudo" tabindex="-1">',
+    renderHero(),
+    renderArena(),
+    renderBar(),
+    renderEvents(),
+    renderLocation(),
+    '</main>',
+    renderFooter(),
+    renderModals(),
+    renderWhatsAppWidget()
+  ].join('');
+}

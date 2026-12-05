@@ -1,114 +1,51 @@
 /* ==========================================================================
-   NA AREIA BAR & GALLERY COMPONENT
+   NA AREIA BAR COMPONENT
    ========================================================================== */
+import { CONFIG } from '../config.js';
+import { icon } from '../utils/html.js';
+
+const BAR_FEATURES = [
+  { icon: 'fa-solid fa-martini-glass-citrus', title: 'Drinks Autorais & Tropicais', text: 'Coquetelaria artesanal com frutas selecionadas, gin tônicas aromáticas, caipirinhas exclusivas e drinks autorais.' },
+  { icon: 'fa-solid fa-beer-mug-empty', title: 'Chope Trincando & Cervejas', text: 'Chope servido na caneca estalando de gelada e rótulos de cerveja bem gelados para matar a sede do calor de Matão.' },
+  { icon: 'fa-solid fa-burger', title: 'Porções & Petiscos Gourmet', text: 'Cardápio variado de petiscos gourmet, iscas de peixe crocantes, dadinhos de tapioca, filés e porções de praia artesanais.' },
+  { icon: 'fa-solid fa-sun', title: 'Ambiente Lounge Pé na Areia', text: 'Mesas e lounges com sombreiros, iluminação acolhedora e o clima descontraído dos melhores beach clubs do litoral.' }
+];
 
 export function renderBar() {
   return `
     <section class="section bar-section" id="bar">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag section-tag-bar"><i class="fa-solid fa-champagne-glasses"></i> @_NAAREIABAR</span>
+          <span class="section-tag section-tag-bar">${icon('fa-solid fa-champagne-glasses')} ${CONFIG.INSTAGRAM_BAR_HANDLE.toUpperCase()}</span>
           <h2 class="section-title">Na Areia Bar - Gastronomia & Coquetelaria</h2>
           <p class="section-subtitle">
             Após o treino ou para curtir o fim de tarde com estilo. Drinks autorais refrescantes, chope trincando de gelado e porções gourmet artesanais.
           </p>
         </div>
 
-        <!-- Experience Highlights -->
         <div class="bar-features-grid">
-          <div class="bar-feature-card">
-            <div class="bar-icon"><i class="fa-solid fa-cocktail"></i></div>
-            <h4>Drinks Autorais & Tropicais</h4>
-            <p>Coquetelaria artesanal com frutas selecionadas, gin tônicas aromáticas, caipirinhas exclusivas e drinks autorais.</p>
-          </div>
-
-          <div class="bar-feature-card">
-            <div class="bar-icon"><i class="fa-solid fa-beer-mug-empty"></i></div>
-            <h4>Chope Trincando & Cervejas</h4>
-            <p>Chope servido na caneca estalando de gelada e rótulos de cerveja bem congelados para matar a sede do calor de Matão.</p>
-          </div>
-
-          <div class="bar-feature-card">
-            <div class="bar-icon"><i class="fa-solid fa-burger"></i></div>
-            <h4>Porções & Petiscos Gourmet</h4>
-            <p>Cardápio variado de petiscos gourmet, iscas de peixe crocantes, dadinhos de tapioca, filés e porções de praia artesanais.</p>
-          </div>
-
-          <div class="bar-feature-card">
-            <div class="bar-icon"><i class="fa-solid fa-sun"></i></div>
-            <h4>Ambiente Lounge Pé na Areia</h4>
-            <p>Mesas e lounges com sombreiros, iluminação acolhedora e o clima descontraído dos melhores beach clubs do litoral.</p>
-          </div>
+          ${BAR_FEATURES.map(f => `
+            <div class="bar-feature-card">
+              <div class="bar-icon">${icon(f.icon)}</div>
+              <h3>${f.title}</h3>
+              <p>${f.text}</p>
+            </div>`).join('')}
         </div>
 
-        <!-- Gallery Showcase Filterable Grid -->
-        <div class="gallery-wrapper">
-          <div class="gallery-filter-buttons">
-            <button class="filter-btn active" data-filter="all">Todos</button>
-            <button class="filter-btn" data-filter="drinks">Drinks Autorais</button>
-            <button class="filter-btn" data-filter="chope">Chope & Cervejas</button>
-            <button class="filter-btn" data-filter="pratos">Porções Gourmet</button>
-            <button class="filter-btn" data-filter="vibe">Ambiente Bar</button>
-          </div>
-
-          
-
+        <div class="bar-cta-wrapper">
           <div class="bar-cta-center">
-            <a href="https://instagram.com/_naareiabar" target="_blank" rel="noopener" class="btn btn-outline-light btn-large">
-              <i class="fa-brands fa-instagram"></i> Siga @_naareiabar no Instagram
+            <button type="button" class="btn btn-solar btn-large" data-action="open-modal" data-modal="modal-menu">
+              ${icon('fa-solid fa-utensils')} Ver Destaques do Cardápio
+            </button>
+            <button type="button" class="btn btn-primary btn-large" data-action="reserve" data-preset="Reserva no Bar">
+              ${icon('fa-brands fa-whatsapp')} Reservar Mesa
+            </button>
+            <a href="${CONFIG.INSTAGRAM_BAR}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-large">
+              ${icon('fa-brands fa-instagram')} Siga ${CONFIG.INSTAGRAM_BAR_HANDLE}
             </a>
           </div>
         </div>
-
       </div>
     </section>
   `;
-}
-
-export function initBar() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryCards = document.querySelectorAll('.gallery-card');
-
-  if (filterBtns.length) {
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filterValue = btn.getAttribute('data-filter');
-
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        galleryCards.forEach(card => {
-          const category = card.getAttribute('data-category');
-          if (filterValue === 'all' || category === filterValue) {
-            card.style.display = 'block';
-            card.style.animation = 'fadeIn 0.4s ease forwards';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-  }
-
-  const menuTabBtns = document.querySelectorAll('.menu-tab-btn');
-  const menuPanes = document.querySelectorAll('.menu-pane');
-
-  if (menuTabBtns.length) {
-    menuTabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetPaneId = btn.getAttribute('data-menutab');
-
-        menuTabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        menuPanes.forEach(pane => {
-          if (pane.id === targetPaneId) {
-            pane.classList.add('active');
-          } else {
-            pane.classList.remove('active');
-          }
-        });
-      });
-    });
-  }
 }

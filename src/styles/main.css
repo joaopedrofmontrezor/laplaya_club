@@ -1,7 +1,17 @@
 /* ==========================================================================
    LA PLAYA CLUB & NA AREIA BAR - MAIN CSS BUNDLE
+   Ordem: tokens -> base -> componentes reutilizáveis -> seções -> responsivo
    ========================================================================== */
 @import './variables.css';
 @import './base.css';
 @import './components.css';
-@import './sections.css';
+
+@import './sections/common.css';
+@import './sections/header.css';
+@import './sections/hero.css';
+@import './sections/arena.css';
+@import './sections/bar.css';
+@import './sections/events.css';
+@import './sections/location.css';
+@import './sections/footer.css';
+@import './sections/responsive.css';

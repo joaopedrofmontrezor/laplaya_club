@@ -9,6 +9,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* compensa o cabeçalho fixo nas âncoras */
   font-size: 16px;
   overflow-x: hidden;
 }
@@ -117,4 +118,67 @@ button {
   color: #FFFFFF;
   text-align: center;
   padding: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   ACESSIBILIDADE & UTILITÁRIOS
+   -------------------------------------------------------------------------- */
+/* Garante que [hidden] vença regras como display:flex dos componentes */
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sunset-orange);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 3000;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--sunset-coral);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+address {
+  font-style: normal;
+}
+
+/* Placeholder de marca enquanto as fotos reais não forem adicionadas */
+.hero-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 75% 30%, rgba(255, 138, 80, 0.35), transparent 55%),
+    linear-gradient(160deg, var(--navy-dark) 0%, var(--navy-light) 60%, var(--sand-dark) 100%);
+  opacity: 0.6;
+}
+
+div.img-fallback-sport {
+  height: 340px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

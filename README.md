@@ -64,7 +64,7 @@ Para garantir que o produto final tivesse excelência técnica, extrema velocida
 ## ⚡ Principais Funcionalidades da Aplicação
 
 - **Modal Inteligente de Agendamento (`BookingModal` / `Modals.js`):** Interface interativa que permite ao cliente selecionar o serviço desejado (Aulas de Futevôlei, Locação de Quadra de Beach Tennis/Vôlei, Day Use, Reserva no Bar), gerando uma mensagem pré-formatada e qualificada direto para a recepção no WhatsApp.
-- **Galeria Filtrável da Gastronomia (`Bar.js`):** Filtro interativo por categorias (Drinks Autorais, Chope & Cervejas, Porções Gourmet, Ambiente Bar) para visualização rápida da experiência.
+- **Destaques do Cardápio (`Bar.js` + `data/menu.js`):** Modal com abas por categoria (Drinks, Chopes, Porções) e atalho para reservar mesa.
 - **Hub de Agenda Conectado ao Instagram (`Events.js`):** Redirecionamento dinâmico para os perfis oficiais (`@laplaya_club` e `@_naareiabar`), eliminando a necessidade de manutenção manual de cronograma semanal.
 - **Formulário de Orçamento para Eventos Privados (`Modals.js`):** Captação de festas de aniversário, confraternizações corporativas e torneios fechados.
 - **Botão Flutuante do WhatsApp com Popover (`WhatsAppWidget.js`):** Atendimento rápido com opções de início imediato de conversa.
@@ -79,30 +79,40 @@ laplaya_club/
 ├── public/
 │   └── assets/
 │       └── img/
-│           ├── logo.png                # Logotipo oficial da marca (SVG/PNG)
-│           └── README.md               # Guia de upload de mídias reais
+│           └── logo.png                # Logotipo oficial (favicon, header, rodapé)
 ├── src/
-│   ├── components/
-│   │   ├── Arena.js                    # Apresentação das quadras e modalidades
-│   │   ├── Bar.js                      # Gastronomia, galeria filtrável e cardápio
+│   ├── components/                     # Markup de cada seção (+ init da interatividade)
+│   │   ├── Arena.js                    # Abas de modalidades e cards de serviços
+│   │   ├── Bar.js                      # Gastronomia e CTAs do cardápio
 │   │   ├── Events.js                   # Agenda Instagram e eventos privados
 │   │   ├── Footer.js                   # Rodapé institucional e CNPJ
-│   │   ├── Header.js                   # Topbar glassmorphism e gaveta mobile
+│   │   ├── Header.js                   # Topbar, gaveta mobile e scroll spy
 │   │   ├── Hero.js                     # Banner principal, CTAs e métricas
-│   │   ├── Location.js                 # Endereço, mapa interativo e horários
-│   │   ├── Modals.js                   # Modais de triagem para WhatsApp e cardápio
-│   │   └── WhatsAppWidget.js           # Widget flutuante com popover de atendimento
+│   │   ├── Location.js                 # Endereço, mapa e horários
+│   │   ├── Modals.js                   # Markup dos modais (agendamento, cardápio, eventos)
+│   │   └── WhatsAppWidget.js           # Botão flutuante, popover e voltar ao topo
+│   ├── data/                           # Conteúdo editável sem mexer em HTML
+│   │   ├── menu.js                     # Itens do cardápio
+│   │   ├── reservations.js             # Opções, presets e mensagens do WhatsApp
+│   │   └── sports.js                   # Conteúdo das abas de modalidades
+│   ├── modules/
+│   │   ├── modals.js                   # Abrir/fechar modais, foco, Esc, formulários
+│   │   └── tabs.js                     # Abas acessíveis (clique + setas do teclado)
+│   ├── utils/
+│   │   ├── html.js                     # escapeHtml, renderImage, icon
+│   │   └── whatsapp.js                 # Montagem do link wa.me
 │   ├── styles/
-│   │   ├── base.css                    # Resets globais e estilos da logo
-│   │   ├── components.css              # Botões, badges, modais e widgets
-│   │   ├── main.css                    # Pacote CSS principal
-│   │   ├── sections.css                # Estilos de layout e media queries
-│   │   └── variables.css               # Design tokens e variáveis CSS
-│   ├── config.js                       # Configuração comercial central (WhatsApp real: 5516999641866)
-│   └── main.js                         # Orquestrador SPA e inicializador
-├── index.html                          # Ponto de entrada HTML5 ultracurto (35 linhas)
+│   │   ├── variables.css               # Design tokens
+│   │   ├── base.css                    # Reset, tipografia, acessibilidade
+│   │   ├── components.css              # Botões, modais e widgets
+│   │   ├── sections/                   # Um arquivo por seção + responsive.css
+│   │   └── main.css                    # Importa tudo na ordem certa
+│   ├── config.js                       # Dados comerciais, horários e fotos (fonte única)
+│   ├── render.js                       # Monta a página (usado no build)
+│   └── main.js                         # Liga a interatividade no navegador
+├── index.html                          # Meta tags, JSON-LD e ponto de montagem
 ├── package.json                        # Dependências e scripts Vite
-├── vite.config.js                      # Configuração do bundler Vite
+├── vite.config.js                      # Vite + plugin de pré-renderização do HTML
 └── README.md                           # Documentação comercial e case study
 ```
 
@@ -145,9 +155,11 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 ## 📊 Métricas de Qualidade & Padrão de Engenharia
 
 - **JavaScript ES6+:** 100% modular, limpo, organizado em componentes funcionais.
-- **ESLint & Code Standards:** Código limpo e padronizado, aprovado com zero erros e zero avisos.
 - **Acessibilidade (a11y):** Marcações semânticas (`main`, `header`, `section`, `footer`), atributos `aria-expanded`, `aria-label`, foco visual e suporte a navegação por teclado.
-- **Performance:** Imagens otimizadas com lazy loading e decoding assíncrono, CSS modular sem bibliotecas de terceiros inflacionando o bundle.
+- **Performance:** HTML pré-renderizado no build (conteúdo visível sem esperar o JS), ~9 KB de JS, imagens com lazy loading.
+
+### 📸 Como adicionar as fotos reais
+Coloque os arquivos em `public/assets/img/` e preencha os caminhos em `CONFIG.IMAGES` (`src/config.js`). Enquanto um caminho for `null`, o site mostra um bloco com a identidade visual no lugar da foto.
 
 ---
 

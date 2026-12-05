@@ -1,19 +1,33 @@
 /* ==========================================================================
    HERO BANNER COMPONENT
    ========================================================================== */
+import { CONFIG } from '../config.js';
+import { icon, renderImage } from '../utils/html.js';
+
+const HIGHLIGHTS = [
+  { emoji: '🎾', text: 'Quadras de Areia' },
+  { emoji: '🍹', text: 'Drinks Autorais & Cerveja Gelada' },
+  { emoji: '🎶', text: 'Música ao Vivo & Sunsets' }
+];
+
+const STATS = [
+  { num: '4', label: 'Quadras Oficiais' },
+  { num: '3', label: 'Modalidades' },
+  { num: '100%', label: 'Vibe Beach Club' }
+];
 
 export function renderHero() {
   return `
     <section class="hero" id="inicio">
       <div class="hero-bg-overlay"></div>
       <div class="hero-img-wrapper">
-        <img src="assets/img/hero-bg.jpg" alt="La Playa Club Arena e Sunset" class="hero-img" onerror="this.classList.add('img-fallback')">
+        ${renderImage({ src: CONFIG.IMAGES.hero, alt: 'Arena do La Playa Club ao pôr do sol', className: 'hero-img', fallbackClass: 'hero-img-placeholder', eager: true })}
       </div>
 
       <div class="container hero-container">
         <div class="hero-content">
           <div class="hero-badge-top">
-            <span class="pulse-dot"></span> Complexo Pé na Areia em Matão - SP
+            <span class="pulse-dot" aria-hidden="true"></span> Complexo Pé na Areia em Matão - SP
           </div>
 
           <h1 class="hero-title">
@@ -25,50 +39,33 @@ export function renderHero() {
           </p>
 
           <div class="hero-cta-group">
-            <button class="btn btn-solar btn-large" onclick="openReservationModal('Geral')">
-              <i class="fa-solid fa-calendar-check"></i> Reservar Quadra / Aulas
+            <button type="button" class="btn btn-solar btn-large" data-action="reserve" data-preset="Geral">
+              ${icon('fa-solid fa-calendar-check')} Reservar Quadra / Aulas
             </button>
             <a href="#bar" class="btn btn-outline-glass btn-large">
-              <i class="fa-solid fa-utensils"></i> Conhecer o Na Areia Bar
+              ${icon('fa-solid fa-utensils')} Conhecer o Na Areia Bar
             </a>
           </div>
 
-          <div class="hero-badges-grid">
-            <div class="hero-badge-pill">
-              <span class="badge-icon">🎾</span>
-              <span class="badge-text">Quadras de Areias</span>
-            </div>
-            <div class="hero-badge-pill">
-              <span class="badge-icon">🍹</span>
-              <span class="badge-text">Drinks Autorais & Cerveja Gelada</span>
-            </div>
-            <div class="hero-badge-pill">
-              <span class="badge-icon">🎶</span>
-              <span class="badge-text">Música ao Vivo & Sunsets</span>
-            </div>
-          </div>
+          <ul class="hero-badges-grid">
+            ${HIGHLIGHTS.map(h => `
+              <li class="hero-badge-pill">
+                <span class="badge-icon" aria-hidden="true">${h.emoji}</span>
+                <span class="badge-text">${h.text}</span>
+              </li>`).join('')}
+          </ul>
         </div>
 
-        <!-- Quick Metrics Bar -->
         <div class="hero-stats-card">
-          <div class="stat-item">
-            <span class="stat-num">4</span>
-            <span class="stat-label">Quadras Oficiais</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-num">3</span>
-            <span class="stat-label">Modalidades</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">Vibe Beach Club</span>
-          </div>
-          <div class="stat-divider"></div>
+          ${STATS.map(s => `
+            <div class="stat-item">
+              <span class="stat-num">${s.num}</span>
+              <span class="stat-label">${s.label}</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>`).join('')}
           <div class="stat-item stat-location">
-            <i class="fa-solid fa-map-pin"></i>
-            <span>Matão - SP</span>
+            ${icon('fa-solid fa-map-pin')}
+            <span>${CONFIG.ADDRESS_CITY}</span>
           </div>
         </div>
       </div>
