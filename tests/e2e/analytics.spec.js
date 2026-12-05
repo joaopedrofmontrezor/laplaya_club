@@ -81,4 +81,16 @@ test.describe('analytics', () => {
     await page.locator('#programacao a[href*="_naareiabar"]').click();
     expect(await lastEvent(page, 'link_externo')).toMatchObject({ destino: 'instagram_bar', secao: 'programacao' });
   });
+
+  test('GA4 configurado com consentimento negado e recebendo os eventos', async ({ page }) => {
+    await expect(page.locator('script[src*="googletagmanager.com/gtag/js?id=G-"]')).toHaveCount(1);
+    await page.locator('.whatsapp-btn').click();
+    await page.locator('[data-message-id="quadra"]').click();
+
+    const dataLayer = await page.evaluate(() => window.dataLayer.map(args => [...args]));
+    const consent = dataLayer.find(([cmd, type]) => cmd === 'consent' && type === 'default');
+    expect(consent[2]).toMatchObject({ analytics_storage: 'denied', ad_storage: 'denied' });
+    expect(dataLayer.find(([cmd]) => cmd === 'config')[1]).toMatch(/^G-[A-Z0-9]+$/);
+    expect(dataLayer).toContainEqual(['event', 'whatsapp_enviado', { origem: 'widget', assunto: 'quadra' }]);
+  });
 });
