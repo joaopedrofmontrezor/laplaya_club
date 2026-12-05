@@ -171,7 +171,7 @@
   gap: 0.8rem;
 }
 
-.drawer-link i {
+.drawer-link .icon {
   color: var(--sunset-coral);
   width: 24px;
 }

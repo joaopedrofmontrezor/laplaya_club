@@ -16,7 +16,7 @@ export function renderEvents() {
     <section class="section events-section" id="programacao">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">${icon('fa-solid fa-calendar-days')} EXPERIÊNCIA COMPLETA</span>
+          <span class="section-tag">${icon('calendar-days')} EXPERIÊNCIA COMPLETA</span>
           <h2 class="section-title">Programação & Eventos</h2>
           <p class="section-subtitle">
             Sempre há um ótimo motivo para reunir os amigos no La Playa Club & Na Areia Bar.
@@ -26,12 +26,12 @@ export function renderEvents() {
         <div class="events-grid">
           <div class="events-main-card">
             <div class="events-card-header">
-              <h3>${icon('fa-solid fa-fire')} Programação & Eventos da Semana</h3>
+              <h3>${icon('fire')} Programação & Eventos da Semana</h3>
               <span class="badge-accent">Atualizado no Instagram</span>
             </div>
 
             <div class="social-agenda-body">
-              <div class="agenda-icon-box">${icon('fa-brands fa-instagram')}</div>
+              <div class="agenda-icon-box">${icon('instagram')}</div>
               <h4>Confira a Programação Desta Semana no Nosso Instagram!</h4>
               <p>
                 Toda semana preparamos uma agenda especial com <strong>música ao vivo no sunset, transmissões de jogos, happy hours e horários de torneios</strong> no La Playa Club e no Na Areia Bar.
@@ -42,10 +42,10 @@ export function renderEvents() {
 
               <div class="agenda-social-btns">
                 <a href="${CONFIG.INSTAGRAM_CLUB}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  ${icon('fa-brands fa-instagram')} Ver Agenda no ${CONFIG.INSTAGRAM_CLUB_HANDLE}
+                  ${icon('instagram')} Ver Agenda no ${CONFIG.INSTAGRAM_CLUB_HANDLE}
                 </a>
                 <a href="${CONFIG.INSTAGRAM_BAR}" target="_blank" rel="noopener noreferrer" class="btn btn-solar">
-                  ${icon('fa-brands fa-instagram')} Ver Atrações no ${CONFIG.INSTAGRAM_BAR_HANDLE}
+                  ${icon('instagram')} Ver Atrações no ${CONFIG.INSTAGRAM_BAR_HANDLE}
                 </a>
               </div>
             </div>
@@ -59,11 +59,11 @@ export function renderEvents() {
             </p>
 
             <ul class="private-specs-list">
-              ${PRIVATE_EVENT_PERKS.map(p => `<li>${icon('fa-solid fa-check')} ${p}</li>`).join('')}
+              ${PRIVATE_EVENT_PERKS.map(p => `<li>${icon('check')} ${p}</li>`).join('')}
             </ul>
 
             <button type="button" class="btn btn-solar btn-full" data-action="open-modal" data-modal="modal-events">
-              ${icon('fa-solid fa-champagne-glasses')} Solicitar Orçamento de Evento
+              ${icon('champagne-glasses')} Solicitar Orçamento de Evento
             </button>
           </div>
         </div>

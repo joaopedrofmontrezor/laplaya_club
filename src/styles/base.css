@@ -182,3 +182,12 @@ div.img-fallback-sport {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Ícones SVG embutidos (src/utils/icons.js): seguem font-size e color do pai */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  fill: currentColor;
+  overflow: visible;
+  vertical-align: -0.125em;
+}

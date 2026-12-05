@@ -100,7 +100,8 @@ laplaya_club/
 │   │   ├── modals.js                   # Abrir/fechar modais, foco, Esc, formulários
 │   │   └── tabs.js                     # Abas acessíveis (clique + setas do teclado)
 │   ├── utils/
-│   │   ├── html.js                     # escapeHtml, renderImage, icon
+│   │   ├── html.js                     # escapeHtml, renderImage, icon + sprite SVG
+│   │   ├── icons.js                    # Ícones SVG usados no site (Font Awesome Free, CC BY 4.0)
 │   │   └── whatsapp.js                 # Montagem do link wa.me
 │   ├── styles/
 │   │   ├── variables.css               # Design tokens
@@ -157,7 +158,7 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 
 - **JavaScript ES6+:** 100% modular, limpo, organizado em componentes funcionais.
 - **Acessibilidade (a11y):** Marcações semânticas (`main`, `header`, `section`, `footer`), atributos `aria-expanded`, `aria-label`, foco visual e suporte a navegação por teclado.
-- **Performance:** HTML pré-renderizado no build (conteúdo visível sem esperar o JS), ~9 KB de JS, imagens com lazy loading.
+- **Performance:** HTML pré-renderizado no build (conteúdo visível sem esperar o JS), ~9 KB de JS, imagens com lazy loading, ícones SVG embutidos em sprite (sem CSS/fontes de ícones externos).
 
 ### 📸 Como adicionar as fotos reais
 Coloque os arquivos em `public/assets/img/` e preencha os caminhos em `CONFIG.IMAGES` (`src/config.js`). Enquanto um caminho for `null`, o site mostra um bloco com a identidade visual no lugar da foto.

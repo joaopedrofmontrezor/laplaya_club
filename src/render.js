@@ -12,9 +12,11 @@ import { renderLocation } from './components/Location.js';
 import { renderFooter } from './components/Footer.js';
 import { renderModals } from './components/Modals.js';
 import { renderWhatsAppWidget } from './components/WhatsAppWidget.js';
+import { resetIconSprite, renderIconSprite } from './utils/html.js';
 
 export function renderApp() {
-  return [
+  resetIconSprite();
+  const html = [
     renderHeader(),
     '<main id="conteudo" tabindex="-1">',
     renderHero(),
@@ -27,4 +29,6 @@ export function renderApp() {
     renderModals(),
     renderWhatsAppWidget()
   ].join('');
+  // O sprite vem por último: só agora sabemos quais ícones foram usados.
+  return html + renderIconSprite();
 }
