@@ -7,9 +7,9 @@ import { icon, renderImage } from '../utils/html.js';
 import { initTabs } from '../modules/tabs.js';
 
 const FEATURE_CARDS = [
-  { icon: 'fa-solid fa-user-graduate', title: 'Aulas de Futevôlei', text: 'Professores dedicados para te orientar desde os primeiros toques na bola até técnicas avançadas de jogo.', cta: 'Agendar Aula Experimental', preset: 'Futevôlei' },
-  { icon: 'fa-solid fa-clock', title: 'Locação Avulsa de Quadras', text: 'Monte o seu jogo de Beach Tennis, Futevôlei ou Vôlei de Praia. Reserve com rapidez no WhatsApp.', cta: 'Consultar Horários Disponíveis', preset: 'Locação Avulsa' },
-  { icon: 'fa-solid fa-umbrella-beach', title: 'Day Use', text: 'Passe o dia no clube jogando com os amigos, aproveitando a estrutura de areia e o gastronômico Na Areia Bar.', cta: 'Saber mais sobre Day Use', preset: 'Day Use' }
+  { icon: 'user-graduate', title: 'Aulas de Futevôlei', text: 'Professores dedicados para te orientar desde os primeiros toques na bola até técnicas avançadas de jogo.', cta: 'Agendar Aula Experimental', preset: 'Futevôlei' },
+  { icon: 'clock', title: 'Locação Avulsa de Quadras', text: 'Monte o seu jogo de Beach Tennis, Futevôlei ou Vôlei de Praia. Reserve com rapidez no WhatsApp.', cta: 'Consultar Horários Disponíveis', preset: 'Locação Avulsa' },
+  { icon: 'umbrella-beach', title: 'Day Use', text: 'Passe o dia no clube jogando com os amigos, aproveitando a estrutura de areia e o gastronômico Na Areia Bar.', cta: 'Saber mais sobre Day Use', preset: 'Day Use' }
 ];
 
 function renderTabButton(sport, index) {
@@ -31,10 +31,10 @@ function renderTabPane(sport, index) {
           <h3>${sport.name}</h3>
           <p>${sport.description}</p>
           <ul class="tab-checklist">
-            ${sport.checklist.map(item => `<li>${icon('fa-solid fa-circle-check')} ${item}</li>`).join('')}
+            ${sport.checklist.map(item => `<li>${icon('circle-check')} ${item}</li>`).join('')}
           </ul>
           <button type="button" class="btn btn-primary" data-action="reserve" data-preset="${sport.name}">
-            ${icon('fa-brands fa-whatsapp')} ${sport.cta}
+            ${icon('whatsapp')} ${sport.cta}
           </button>
         </div>
         <div class="tab-image-box">
@@ -75,7 +75,7 @@ export function renderArena() {
               <h3>${card.title}</h3>
               <p>${card.text}</p>
               <button type="button" class="card-link" data-action="reserve" data-preset="${card.preset}">
-                ${card.cta} ${icon('fa-solid fa-arrow-right')}
+                ${card.cta} ${icon('arrow-right')}
               </button>
             </div>`).join('')}
         </div>
@@ -86,7 +86,7 @@ export function renderArena() {
             <p>Fale com nossa recepção para agendar sua <strong>Aula Experimental de Futevôlei</strong> ou garanta o horário da sua quadra!</p>
           </div>
           <button type="button" class="btn btn-solar btn-large" data-action="reserve" data-preset="Geral">
-            ${icon('fa-brands fa-whatsapp')} Falar com a Recepção Agora
+            ${icon('whatsapp')} Falar com a Recepção Agora
           </button>
         </div>
       </div>

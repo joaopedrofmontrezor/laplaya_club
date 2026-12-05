@@ -48,11 +48,11 @@ export function renderFooter() {
 
           <div class="footer-nav-col">
             <h2>Contato Rápido</h2>
-            <p>${icon('fa-solid fa-location-dot')} Av. Baldan, 3050 - Matão/SP</p>
-            <p><button type="button" class="footer-link-btn" data-action="reserve" data-preset="Geral">${icon('fa-brands fa-whatsapp')} Atendimento via WhatsApp</button></p>
+            <p>${icon('location-dot')} Av. Baldan, 3050 - Matão/SP</p>
+            <p><button type="button" class="footer-link-btn" data-action="reserve" data-preset="Geral">${icon('whatsapp')} Atendimento via WhatsApp</button></p>
             <div class="footer-social-row">
-              <a href="${CONFIG.INSTAGRAM_CLUB}" target="_blank" rel="noopener noreferrer" aria-label="Instagram La Playa Club">${icon('fa-brands fa-instagram')}</a>
-              <a href="${CONFIG.INSTAGRAM_BAR}" target="_blank" rel="noopener noreferrer" aria-label="Instagram Na Areia Bar">${icon('fa-brands fa-instagram')}</a>
+              <a href="${CONFIG.INSTAGRAM_CLUB}" target="_blank" rel="noopener noreferrer" aria-label="Instagram La Playa Club">${icon('instagram')}</a>
+              <a href="${CONFIG.INSTAGRAM_BAR}" target="_blank" rel="noopener noreferrer" aria-label="Instagram Na Areia Bar">${icon('instagram')}</a>
             </div>
           </div>
         </div>

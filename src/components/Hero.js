@@ -40,10 +40,10 @@ export function renderHero() {
 
           <div class="hero-cta-group">
             <button type="button" class="btn btn-solar btn-large" data-action="reserve" data-preset="Geral">
-              ${icon('fa-solid fa-calendar-check')} Reservar Quadra / Aulas
+              ${icon('calendar-check')} Reservar Quadra / Aulas
             </button>
             <a href="#bar" class="btn btn-outline-glass btn-large">
-              ${icon('fa-solid fa-utensils')} Conhecer o Na Areia Bar
+              ${icon('utensils')} Conhecer o Na Areia Bar
             </a>
           </div>
 
@@ -64,7 +64,7 @@ export function renderHero() {
             </div>
             <div class="stat-divider" aria-hidden="true"></div>`).join('')}
           <div class="stat-item stat-location">
-            ${icon('fa-solid fa-map-pin')}
+            ${icon('map-pin')}
             <span>${CONFIG.ADDRESS_CITY}</span>
           </div>
         </div>

@@ -2,6 +2,11 @@
    LA PLAYA CLUB & NA AREIA BAR - MAIN CSS BUNDLE
    Ordem: tokens -> base -> componentes reutilizáveis -> seções -> responsivo
    ========================================================================== */
+/* Fontes hospedadas no próprio site (pacotes @fontsource-variable, licença OFL).
+   Um arquivo variável por família cobre todos os pesos (400 a 900). */
+@import '@fontsource-variable/montserrat/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+
 @import './variables.css';
 @import './base.css';
 @import './components.css';

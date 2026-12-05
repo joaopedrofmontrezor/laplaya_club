@@ -10,7 +10,7 @@ export function renderWhatsAppWidget() {
     <div class="whatsapp-floating-wrapper" id="whatsapp-floating">
       <div class="whatsapp-popover" id="whatsapp-popover" role="dialog" aria-label="Atendimento via WhatsApp">
         <div class="popover-header">
-          <div class="popover-avatar">${icon('fa-solid fa-umbrella-beach')}</div>
+          <div class="popover-avatar">${icon('umbrella-beach')}</div>
           <div class="popover-info">
             <strong>La Playa Club Recepção</strong>
             <small><span class="online-dot" aria-hidden="true"></span> Respondemos pelo WhatsApp</small>
@@ -26,13 +26,13 @@ export function renderWhatsAppWidget() {
       </div>
 
       <button type="button" class="whatsapp-btn" data-action="toggle-whatsapp" aria-label="Contato via WhatsApp" aria-expanded="false" aria-controls="whatsapp-popover">
-        ${icon('fa-brands fa-whatsapp')}
+        ${icon('whatsapp')}
         <span class="whatsapp-ping" aria-hidden="true"></span>
       </button>
     </div>
 
     <button type="button" class="back-to-top" id="back-to-top" aria-label="Voltar ao topo" tabindex="-1">
-      ${icon('fa-solid fa-arrow-up')}
+      ${icon('arrow-up')}
     </button>
   `;
 }

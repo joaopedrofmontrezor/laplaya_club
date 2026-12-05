@@ -161,6 +161,6 @@
   color: #FFFFFF;
 }
 
-.private-specs-list i {
+.private-specs-list .icon {
   color: var(--sand-gold);
 }

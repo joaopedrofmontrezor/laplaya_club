@@ -25,7 +25,7 @@ function renderReservationModal() {
     titleId: 'modal-res-title',
     content: `
       <div class="modal-header text-center">
-        <div class="modal-icon-badge">${icon('fa-brands fa-whatsapp')}</div>
+        <div class="modal-icon-badge">${icon('whatsapp')}</div>
         <h3 id="modal-res-title">Agendar no La Playa Club</h3>
         <p>Escolha os detalhes abaixo para ser direcionado diretamente ao WhatsApp da nossa recepção!</p>
       </div>
@@ -54,7 +54,7 @@ function renderReservationModal() {
         <p class="form-error" role="alert" hidden></p>
 
         <button type="submit" class="btn btn-solar btn-full">
-          ${icon('fa-brands fa-whatsapp')} Abrir WhatsApp com Mensagem
+          ${icon('whatsapp')} Abrir WhatsApp com Mensagem
         </button>
       </form>`
   });
@@ -96,7 +96,7 @@ function renderMenuModal() {
 
       <div class="modal-footer text-center">
         <button type="button" class="btn btn-solar" data-action="reserve" data-preset="Reserva no Bar">
-          ${icon('fa-brands fa-whatsapp')} Reservar Mesa no WhatsApp
+          ${icon('whatsapp')} Reservar Mesa no WhatsApp
         </button>
       </div>`
   });
@@ -108,7 +108,7 @@ function renderEventsModal() {
     titleId: 'modal-events-title',
     content: `
       <div class="modal-header text-center">
-        <div class="modal-icon-badge">${icon('fa-solid fa-champagne-glasses')}</div>
+        <div class="modal-icon-badge">${icon('champagne-glasses')}</div>
         <h3 id="modal-events-title">Solicitar Orçamento para Evento</h3>
         <p>Organize seu aniversário, confraternização de empresa ou torneio privado conosco!</p>
       </div>
@@ -145,7 +145,7 @@ function renderEventsModal() {
         <p class="form-error" role="alert" hidden></p>
 
         <button type="submit" class="btn btn-solar btn-full">
-          ${icon('fa-brands fa-whatsapp')} Enviar Solicitação no WhatsApp
+          ${icon('whatsapp')} Enviar Solicitação no WhatsApp
         </button>
       </form>`
   });

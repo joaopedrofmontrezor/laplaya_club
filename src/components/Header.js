@@ -5,11 +5,11 @@ import { CONFIG } from '../config.js';
 import { icon } from '../utils/html.js';
 
 const NAV_LINKS = [
-  { href: '#inicio', label: 'Início', drawerLabel: 'Início', icon: 'fa-solid fa-house' },
-  { href: '#arena', label: 'A Arena & Esportes', drawerLabel: 'A Arena & Esportes', icon: 'fa-solid fa-volleyball' },
-  { href: '#bar', label: 'Na Areia Bar', drawerLabel: 'Na Areia Bar', icon: 'fa-solid fa-martini-glass-citrus' },
-  { href: '#programacao', label: 'Programação', drawerLabel: 'Programação & Sunsets', icon: 'fa-solid fa-calendar-days' },
-  { href: '#localizacao', label: 'Localização', drawerLabel: 'Localização & Contato', icon: 'fa-solid fa-location-dot' }
+  { href: '#inicio', label: 'Início', drawerLabel: 'Início', icon: 'house' },
+  { href: '#arena', label: 'A Arena & Esportes', drawerLabel: 'A Arena & Esportes', icon: 'volleyball' },
+  { href: '#bar', label: 'Na Areia Bar', drawerLabel: 'Na Areia Bar', icon: 'martini-glass-citrus' },
+  { href: '#programacao', label: 'Programação', drawerLabel: 'Programação & Sunsets', icon: 'calendar-days' },
+  { href: '#localizacao', label: 'Localização', drawerLabel: 'Localização & Contato', icon: 'location-dot' }
 ];
 
 export function renderHeader() {
@@ -21,7 +21,7 @@ export function renderHeader() {
           <img src="${CONFIG.IMAGES.logo}" alt="" class="brand-logo-img" width="48" height="48">
           <div class="logo-text">
             <span class="logo-title">LA PLAYA CLUB</span>
-            <span class="logo-subtitle">${icon('fa-solid fa-martini-glass-citrus')} NA AREIA BAR</span>
+            <span class="logo-subtitle">${icon('martini-glass-citrus')} NA AREIA BAR</span>
           </div>
         </a>
 
@@ -34,7 +34,7 @@ export function renderHeader() {
 
         <div class="header-actions">
           <button type="button" class="btn btn-primary btn-header" data-action="reserve" data-preset="Geral">
-            ${icon('fa-brands fa-whatsapp')} Agendar / Reservar Quadra
+            ${icon('whatsapp')} Agendar / Reservar Quadra
           </button>
 
           <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -64,11 +64,11 @@ export function renderHeader() {
       </ul>
       <div class="drawer-footer">
         <button type="button" class="btn btn-primary btn-full" data-action="reserve" data-preset="Geral">
-          ${icon('fa-brands fa-whatsapp')} Agendar pelo WhatsApp
+          ${icon('whatsapp')} Agendar pelo WhatsApp
         </button>
         <div class="drawer-socials">
-          <a href="${CONFIG.INSTAGRAM_CLUB}" target="_blank" rel="noopener noreferrer">${icon('fa-brands fa-instagram')} ${CONFIG.INSTAGRAM_CLUB_HANDLE}</a>
-          <a href="${CONFIG.INSTAGRAM_BAR}" target="_blank" rel="noopener noreferrer">${icon('fa-brands fa-instagram')} ${CONFIG.INSTAGRAM_BAR_HANDLE}</a>
+          <a href="${CONFIG.INSTAGRAM_CLUB}" target="_blank" rel="noopener noreferrer">${icon('instagram')} ${CONFIG.INSTAGRAM_CLUB_HANDLE}</a>
+          <a href="${CONFIG.INSTAGRAM_BAR}" target="_blank" rel="noopener noreferrer">${icon('instagram')} ${CONFIG.INSTAGRAM_BAR_HANDLE}</a>
         </div>
       </div>
     </div>
