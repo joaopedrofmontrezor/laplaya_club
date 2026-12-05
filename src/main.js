@@ -10,6 +10,7 @@ import { initModals } from './modules/modals.js';
 import { initAnalytics } from './modules/analytics.js';
 import { initConsentBanner, getConsent, onConsentChange } from './modules/consent.js';
 import { initLocationMap } from './components/Location.js';
+import { initHoursStatus } from './modules/hoursStatus.js';
 
 function init() {
   // O HTML já chega pronto: é pré-renderizado pelo plugin em vite.config.js
@@ -22,6 +23,7 @@ function init() {
   initArena();
   initModals();
   initWhatsAppWidget();
+  initHoursStatus();
 }
 
 if (document.readyState === 'loading') {

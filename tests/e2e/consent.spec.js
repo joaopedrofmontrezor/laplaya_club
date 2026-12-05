@@ -68,7 +68,12 @@ test.describe('com cookies aceitos', () => {
     await expect(banner(page)).toBeHidden();
     await page.locator('.whatsapp-btn').click();
     await page.locator('[data-message-id="quadra"]').click();
-    expect(await gaConfig(page)).toContainEqual(['event', 'whatsapp_enviado', { origem: 'widget', assunto: 'quadra' }]);
+    const sent = (await gaConfig(page)).find(([cmd, name]) => cmd === 'event' && name === 'whatsapp_enviado');
+    expect(sent[2]).toMatchObject({
+      origem: 'widget',
+      assunto: 'quadra',
+      atendimento: expect.stringMatching(/aberto|fechado/)
+    });
   });
 
   test('mudar para Recusar desliga o GA4 e apaga os cookies _ga', async ({ page }) => {

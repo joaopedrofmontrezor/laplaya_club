@@ -161,3 +161,24 @@
   font-size: 2.5rem;
   color: var(--sand-dark);
 }
+
+/* "Aberto agora" / "Fechado" ao lado dos horários */
+.hour-item .hours-badge {
+  align-self: flex-start;
+  margin: 0.2rem 0 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(100, 116, 139, 0.12);
+}
+
+.hour-item .hours-badge:empty {
+  display: none;
+}
+
+.hour-item .hours-badge[data-open='true'] {
+  color: #047857;
+  background: rgba(37, 211, 102, 0.15);
+}

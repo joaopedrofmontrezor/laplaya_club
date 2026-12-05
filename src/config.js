@@ -25,10 +25,28 @@ export const CONFIG = {
   GOOGLE_MAPS_EMBED:
     'https://www.google.com/maps?q=Av.+Baldan,+3050+-+Residencial+das+Ac%C3%A1cias,+Mat%C3%A3o+-+SP&output=embed',
 
-  // Horários de funcionamento
-  HOURS: {
-    arena: ['Segunda a Sexta: 07h às 22h30', 'Sábados e Domingos: 07h às 20h'],
-    bar: ['Quarta a Sexta: 17h às 23h30', 'Sábado: 11h às 00h | Domingo: 11h às 21h']
+  // Horários de funcionamento (fuso de São Paulo). Fonte única: o texto da
+  // seção Localização e o status "aberto/fechado" do site saem daqui.
+  // Dias: 0 = domingo ... 6 = sábado. Fechamento à meia-noite = '24:00'.
+  // Sem horários depois da meia-noite (ex.: 18h às 2h) por enquanto.
+  SCHEDULE: {
+    // Arena, aulas, quadras e recepção do WhatsApp
+    arena: {
+      0: [['07:00', '20:00']],
+      1: [['07:00', '22:30']],
+      2: [['07:00', '22:30']],
+      3: [['07:00', '22:30']],
+      4: [['07:00', '22:30']],
+      5: [['07:00', '22:30']],
+      6: [['07:00', '20:00']]
+    },
+    bar: {
+      3: [['17:00', '23:30']],
+      4: [['17:00', '23:30']],
+      5: [['17:00', '23:30']],
+      6: [['11:00', '24:00']],
+      0: [['11:00', '21:00']]
+    }
   },
 
   // Métricas de acesso e conversão (src/modules/analytics.js)

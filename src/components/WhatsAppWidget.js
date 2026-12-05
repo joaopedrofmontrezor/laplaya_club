@@ -5,6 +5,7 @@ import { QUICK_MESSAGES } from '../data/reservations.js';
 import { icon } from '../utils/html.js';
 import { openWhatsApp } from '../utils/whatsapp.js';
 import { track, currentSection } from '../modules/analytics.js';
+import { isReceptionOpen } from '../modules/hoursStatus.js';
 
 export function renderWhatsAppWidget() {
   return `
@@ -14,12 +15,13 @@ export function renderWhatsAppWidget() {
           <div class="popover-avatar">${icon('umbrella-beach')}</div>
           <div class="popover-info">
             <strong>La Playa Club Recepção</strong>
-            <small><span class="online-dot" aria-hidden="true"></span> Respondemos pelo WhatsApp</small>
+            <small data-hours-status="arena"><span class="online-dot" aria-hidden="true"></span> <span class="status-text">Atendimento pelo WhatsApp</span></small>
           </div>
           <button type="button" class="popover-close" data-action="toggle-whatsapp" aria-label="Fechar">&times;</button>
         </div>
         <div class="popover-body">
           <p>Olá! 👋 Como podemos te ajudar hoje pé na areia?</p>
+          <p class="popover-closed-note" id="whatsapp-closed-note" hidden></p>
           <div class="popover-options">
             ${QUICK_MESSAGES.map(q => `<button type="button" data-action="quick-message" data-message-id="${q.id}">${q.label}</button>`).join('')}
           </div>
@@ -59,7 +61,11 @@ export function initWhatsAppWidget() {
     } else if (target.dataset.action === 'quick-message') {
       const quick = QUICK_MESSAGES.find(q => q.id === target.dataset.messageId);
       if (quick) {
-        track('whatsapp_enviado', { origem: 'widget', assunto: quick.id });
+        track('whatsapp_enviado', {
+          origem: 'widget',
+          assunto: quick.id,
+          atendimento: isReceptionOpen() ? 'aberto' : 'fechado'
+        });
         openWhatsApp(quick.message);
       }
       setOpen(false);

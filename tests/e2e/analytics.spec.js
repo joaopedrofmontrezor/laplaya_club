@@ -36,7 +36,8 @@ test.describe('analytics', () => {
       name: 'whatsapp_enviado',
       origem: 'agendamento',
       servico: 'Beach Tennis',
-      tipo: 'Locação de Horário de Quadra'
+      tipo: 'Locação de Horário de Quadra',
+      atendimento: expect.stringMatching(/^(aberto|fechado)$/)
     });
 
     expect(JSON.stringify(await events(page))).not.toContain('Maria');
