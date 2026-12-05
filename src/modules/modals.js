@@ -6,6 +6,7 @@
 import { RESERVATION_PRESETS, buildReservationMessage, buildEventMessage } from '../data/reservations.js';
 import { openWhatsApp } from '../utils/whatsapp.js';
 import { initTabs } from './tabs.js';
+import { track, sectionOf } from './analytics.js';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), select, input, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -24,6 +25,12 @@ export function openModal(id, trigger = document.activeElement) {
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
   activeModal = modal;
+
+  track('modal_aberto', {
+    modal: id.replace('modal-', ''),
+    preset: trigger?.dataset?.preset || '',
+    secao: sectionOf(trigger)
+  });
 
   const first = modal.querySelector('select, input') || modal.querySelector(FOCUSABLE);
   first?.focus({ preventScroll: true });
@@ -71,6 +78,7 @@ function initForms() {
       (service.value ? type : service).focus();
       return;
     }
+    track('whatsapp_enviado', { origem: 'agendamento', servico: service.value, tipo: type.value });
     openWhatsApp(
       buildReservationMessage({
         service: service.value,
@@ -94,6 +102,7 @@ function initForms() {
         name.focus();
         return;
       }
+      track('whatsapp_enviado', { origem: 'orcamento_evento', tipo: type.value, pessoas: people.value });
       openWhatsApp(
         buildEventMessage({
           type: type.value,

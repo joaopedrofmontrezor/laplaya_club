@@ -4,6 +4,7 @@
 import { QUICK_MESSAGES } from '../data/reservations.js';
 import { icon } from '../utils/html.js';
 import { openWhatsApp } from '../utils/whatsapp.js';
+import { track, currentSection } from '../modules/analytics.js';
 
 export function renderWhatsAppWidget() {
   return `
@@ -52,10 +53,15 @@ export function initWhatsAppWidget() {
     const target = e.target.closest('[data-action]');
     if (!target) return;
     if (target.dataset.action === 'toggle-whatsapp') {
-      setOpen(!popover.classList.contains('active'));
+      const willOpen = !popover.classList.contains('active');
+      setOpen(willOpen);
+      if (willOpen) track('widget_whatsapp_aberto', { secao: currentSection() });
     } else if (target.dataset.action === 'quick-message') {
       const quick = QUICK_MESSAGES.find(q => q.id === target.dataset.messageId);
-      if (quick) openWhatsApp(quick.message);
+      if (quick) {
+        track('whatsapp_enviado', { origem: 'widget', assunto: quick.id });
+        openWhatsApp(quick.message);
+      }
       setOpen(false);
     }
   });

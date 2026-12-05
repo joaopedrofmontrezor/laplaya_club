@@ -2,7 +2,7 @@
  * Abas acessíveis (padrão WAI-ARIA tabs) reutilizadas na Arena e no Cardápio.
  * Suporta clique e navegação por setas/Home/End.
  */
-export function initTabs(root, { buttonSelector, paneAttr }) {
+export function initTabs(root, { buttonSelector, paneAttr, onChange }) {
   if (!root) return;
   const buttons = [...root.querySelectorAll(buttonSelector)];
   if (!buttons.length) return;
@@ -20,6 +20,7 @@ export function initTabs(root, { buttonSelector, paneAttr }) {
       }
     });
     if (focus) btn.focus();
+    onChange?.(btn);
   };
 
   buttons.forEach((btn, i) => {

@@ -5,6 +5,7 @@ import { CONFIG } from '../config.js';
 import { SPORTS } from '../data/sports.js';
 import { icon, renderImage } from '../utils/html.js';
 import { initTabs } from '../modules/tabs.js';
+import { track } from '../modules/analytics.js';
 
 const FEATURE_CARDS = [
   {
@@ -117,6 +118,7 @@ export function renderArena() {
 export function initArena() {
   initTabs(document.querySelector('.sports-tabs-wrapper'), {
     buttonSelector: '.tab-btn',
-    paneAttr: 'data-tab'
+    paneAttr: 'data-tab',
+    onChange: btn => track('aba_modalidade', { modalidade: btn.textContent.trim() })
   });
 }
