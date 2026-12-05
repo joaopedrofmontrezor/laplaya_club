@@ -3,11 +3,7 @@ import { ICONS } from './icons.js';
 
 /** Escapa texto vindo de dados antes de inserir em HTML. */
 export function escapeHtml(value = '') {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /**
@@ -45,9 +41,12 @@ export function resetIconSprite() {
 
 /** Sprite com os desenhos de todos os ícones usados desde o último reset. */
 export function renderIconSprite() {
-  const symbols = [...usedIcons].sort().map(name => {
-    const [w, h, d] = ICONS[name];
-    return `<symbol id="icon-${name}" viewBox="0 0 ${w} ${h}"><path d="${d}"/></symbol>`;
-  }).join('');
+  const symbols = [...usedIcons]
+    .sort()
+    .map(name => {
+      const [w, h, d] = ICONS[name];
+      return `<symbol id="icon-${name}" viewBox="0 0 ${w} ${h}"><path d="${d}"/></symbol>`;
+    })
+    .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">${symbols}</svg>`;
 }

@@ -5,10 +5,26 @@ import { CONFIG } from '../config.js';
 import { icon } from '../utils/html.js';
 
 const BAR_FEATURES = [
-  { icon: 'martini-glass-citrus', title: 'Drinks Autorais & Tropicais', text: 'Coquetelaria artesanal com frutas selecionadas, gin tônicas aromáticas, caipirinhas exclusivas e drinks autorais.' },
-  { icon: 'beer-mug-empty', title: 'Chope Trincando & Cervejas', text: 'Chope servido na caneca estalando de gelada e rótulos de cerveja bem gelados para matar a sede do calor de Matão.' },
-  { icon: 'burger', title: 'Porções & Petiscos Gourmet', text: 'Cardápio variado de petiscos gourmet, iscas de peixe crocantes, dadinhos de tapioca, filés e porções de praia artesanais.' },
-  { icon: 'sun', title: 'Ambiente Lounge Pé na Areia', text: 'Mesas e lounges com sombreiros, iluminação acolhedora e o clima descontraído dos melhores beach clubs do litoral.' }
+  {
+    icon: 'martini-glass-citrus',
+    title: 'Drinks Autorais & Tropicais',
+    text: 'Coquetelaria artesanal com frutas selecionadas, gin tônicas aromáticas, caipirinhas exclusivas e drinks autorais.'
+  },
+  {
+    icon: 'beer-mug-empty',
+    title: 'Chope Trincando & Cervejas',
+    text: 'Chope servido na caneca estalando de gelada e rótulos de cerveja bem gelados para matar a sede do calor de Matão.'
+  },
+  {
+    icon: 'burger',
+    title: 'Porções & Petiscos Gourmet',
+    text: 'Cardápio variado de petiscos gourmet, iscas de peixe crocantes, dadinhos de tapioca, filés e porções de praia artesanais.'
+  },
+  {
+    icon: 'sun',
+    title: 'Ambiente Lounge Pé na Areia',
+    text: 'Mesas e lounges com sombreiros, iluminação acolhedora e o clima descontraído dos melhores beach clubs do litoral.'
+  }
 ];
 
 export function renderBar() {
@@ -24,12 +40,14 @@ export function renderBar() {
         </div>
 
         <div class="bar-features-grid">
-          ${BAR_FEATURES.map(f => `
+          ${BAR_FEATURES.map(
+            f => `
             <div class="bar-feature-card">
               <div class="bar-icon">${icon(f.icon)}</div>
               <h3>${f.title}</h3>
               <p>${f.text}</p>
-            </div>`).join('')}
+            </div>`
+          ).join('')}
         </div>
 
         <div class="bar-cta-wrapper">

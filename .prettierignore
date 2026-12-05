@@ -1,0 +1,8 @@
+dist
+node_modules
+package-lock.json
+playwright-report
+test-results
+# Path data longo gerado a partir do Font Awesome
+src/utils/icons.js
+README.md

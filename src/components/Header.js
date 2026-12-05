@@ -27,8 +27,10 @@ export function renderHeader() {
 
         <nav class="nav-menu" aria-label="Navegação principal">
           <ul class="nav-list">
-            ${NAV_LINKS.map((l, i) => `
-              <li class="nav-item"><a href="${l.href}" class="nav-link${i === 0 ? ' active' : ''}">${l.label}</a></li>`).join('')}
+            ${NAV_LINKS.map(
+              (l, i) => `
+              <li class="nav-item"><a href="${l.href}" class="nav-link${i === 0 ? ' active' : ''}">${l.label}</a></li>`
+            ).join('')}
           </ul>
         </nav>
 
@@ -59,8 +61,10 @@ export function renderHeader() {
         <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar menu">&times;</button>
       </div>
       <ul class="drawer-list">
-        ${NAV_LINKS.map(l => `
-          <li><a href="${l.href}" class="drawer-link">${icon(l.icon)} ${l.drawerLabel}</a></li>`).join('')}
+        ${NAV_LINKS.map(
+          l => `
+          <li><a href="${l.href}" class="drawer-link">${icon(l.icon)} ${l.drawerLabel}</a></li>`
+        ).join('')}
       </ul>
       <div class="drawer-footer">
         <button type="button" class="btn btn-primary btn-full" data-action="reserve" data-preset="Geral">
@@ -83,7 +87,7 @@ export function initHeader() {
   const backdrop = document.getElementById('drawer-backdrop');
   if (!header || !drawer) return;
 
-  const setDrawer = (open) => {
+  const setDrawer = open => {
     drawer.classList.toggle('open', open);
     backdrop?.classList.toggle('active', open);
     drawer.inert = !open;
@@ -100,10 +104,10 @@ export function initHeader() {
   hamburgerBtn?.addEventListener('click', () => setDrawer(true));
   document.getElementById('drawer-close')?.addEventListener('click', closeDrawer);
   backdrop?.addEventListener('click', closeDrawer);
-  drawer.addEventListener('click', (e) => {
+  drawer.addEventListener('click', e => {
     if (e.target.closest('.drawer-link, [data-action]')) setDrawer(false);
   });
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeDrawer();
   });
 
@@ -118,22 +122,23 @@ export function initHeader() {
 /** Destaca no menu a seção visível na tela. */
 function initScrollSpy() {
   const links = [...document.querySelectorAll('.nav-link')];
-  const sections = links
-    .map(link => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
+  const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
   if (!sections.length || !('IntersectionObserver' in window)) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      links.forEach(link => {
-        const active = link.getAttribute('href') === `#${entry.target.id}`;
-        link.classList.toggle('active', active);
-        if (active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        links.forEach(link => {
+          const active = link.getAttribute('href') === `#${entry.target.id}`;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
       });
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
+    },
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
 
   sections.forEach(section => observer.observe(section));
 }

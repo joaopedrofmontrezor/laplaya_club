@@ -22,7 +22,8 @@ export const CONFIG = {
   ADDRESS_CITY: 'Matão - SP',
   ADDRESS_CEP: '15990-536',
   GOOGLE_MAPS_URL: 'https://maps.google.com/?q=Av.+Baldan,+3050+-+Residencial+das+Ac%C3%A1cias,+Mat%C3%A3o+-+SP',
-  GOOGLE_MAPS_EMBED: 'https://www.google.com/maps?q=Av.+Baldan,+3050+-+Residencial+das+Ac%C3%A1cias,+Mat%C3%A3o+-+SP&output=embed',
+  GOOGLE_MAPS_EMBED:
+    'https://www.google.com/maps?q=Av.+Baldan,+3050+-+Residencial+das+Ac%C3%A1cias,+Mat%C3%A3o+-+SP&output=embed',
 
   // Horários de funcionamento
   HOURS: {
@@ -34,9 +35,9 @@ export const CONFIG = {
   // o site mostra um bloco de marca no lugar, sem gerar requisições 404.
   IMAGES: {
     logo: '/assets/img/logo.png',
-    hero: null,          // ex: '/assets/img/hero-bg.jpg'
-    beachTennis: null,   // ex: '/assets/img/beach-tennis.jpg'
-    futevolei: null,     // ex: '/assets/img/futevolei.jpg'
-    voleiPraia: null     // ex: '/assets/img/volei-praia.jpg'
+    hero: null, // ex: '/assets/img/hero-bg.jpg'
+    beachTennis: null, // ex: '/assets/img/beach-tennis.jpg'
+    futevolei: null, // ex: '/assets/img/futevolei.jpg'
+    voleiPraia: null // ex: '/assets/img/volei-praia.jpg'
   }
 };

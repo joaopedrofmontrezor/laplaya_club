@@ -7,7 +7,8 @@ export const SPORTS = [
     name: 'Beach Tennis',
     icon: 'table-tennis-paddle-ball',
     badge: 'Locação & Day Use',
-    description: 'O esporte que é a cara do verão! Reúna seus amigos para partidas dinâmicas e divertidas em quadras com areia tratada e estrutura completa.',
+    description:
+      'O esporte que é a cara do verão! Reúna seus amigos para partidas dinâmicas e divertidas em quadras com areia tratada e estrutura completa.',
     checklist: [
       'Locação avulsa por hora para você e seu grupo jogar.',
       'Opção de Day Use para curtir a estrutura o dia todo.',
@@ -23,7 +24,8 @@ export const SPORTS = [
     name: 'Futevôlei',
     icon: 'futbol',
     badge: 'Aulas Exclusivas & Locação',
-    description: 'A essência do esporte brasileiro na areia! Oferecemos <strong>Aulas Exclusivas com professores qualificados</strong> para todos os níveis, além de locação avulsa de quadras e Day Use.',
+    description:
+      'A essência do esporte brasileiro na areia! Oferecemos <strong>Aulas Exclusivas com professores qualificados</strong> para todos os níveis, além de locação avulsa de quadras e Day Use.',
     checklist: [
       '<strong>Aulas com Professores</strong> (do iniciante ao avançado).',
       'Treinos de passe, recepção, ataque e condicionamento físico.',
@@ -39,7 +41,8 @@ export const SPORTS = [
     name: 'Vôlei de Praia',
     icon: 'volleyball',
     badge: 'Locação & Day Use',
-    description: 'Saque, levantamento e ataques no sol ou sob os refletores noturnos! O clássico vôlei de praia para duplas ou quartetos com rede ajustável.',
+    description:
+      'Saque, levantamento e ataques no sol ou sob os refletores noturnos! O clássico vôlei de praia para duplas ou quartetos com rede ajustável.',
     checklist: [
       'Locação avulsa de quadras oficiais por hora.',
       'Day Use para juntar a turma e jogar o dia inteiro.',

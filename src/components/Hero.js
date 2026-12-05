@@ -48,21 +48,25 @@ export function renderHero() {
           </div>
 
           <ul class="hero-badges-grid">
-            ${HIGHLIGHTS.map(h => `
+            ${HIGHLIGHTS.map(
+              h => `
               <li class="hero-badge-pill">
                 <span class="badge-icon" aria-hidden="true">${h.emoji}</span>
                 <span class="badge-text">${h.text}</span>
-              </li>`).join('')}
+              </li>`
+            ).join('')}
           </ul>
         </div>
 
         <div class="hero-stats-card">
-          ${STATS.map(s => `
+          ${STATS.map(
+            s => `
             <div class="stat-item">
               <span class="stat-num">${s.num}</span>
               <span class="stat-label">${s.label}</span>
             </div>
-            <div class="stat-divider" aria-hidden="true"></div>`).join('')}
+            <div class="stat-divider" aria-hidden="true"></div>`
+          ).join('')}
           <div class="stat-item stat-location">
             ${icon('map-pin')}
             <span>${CONFIG.ADDRESS_CITY}</span>

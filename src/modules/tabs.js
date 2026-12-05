@@ -24,8 +24,15 @@ export function initTabs(root, { buttonSelector, paneAttr }) {
 
   buttons.forEach((btn, i) => {
     btn.addEventListener('click', () => activate(btn));
-    btn.addEventListener('keydown', (e) => {
-      const keys = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: buttons.length - 1 };
+    btn.addEventListener('keydown', e => {
+      const keys = {
+        ArrowRight: i + 1,
+        ArrowDown: i + 1,
+        ArrowLeft: i - 1,
+        ArrowUp: i - 1,
+        Home: 0,
+        End: buttons.length - 1
+      };
       if (!(e.key in keys)) return;
       e.preventDefault();
       const next = (keys[e.key] + buttons.length) % buttons.length;

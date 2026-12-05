@@ -20,14 +20,15 @@
 }
 
 @media (max-width: 992px) {
-  .nav-menu, .btn-header {
+  .nav-menu,
+  .btn-header {
     display: none;
   }
-  
+
   .hamburger-btn {
     display: flex;
   }
-  
+
   .hero-stats-card {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -35,16 +36,16 @@
     padding: 1.25rem 1.5rem;
     margin-top: 2.5rem;
   }
-  
+
   .stat-divider {
     display: none;
   }
-  
+
   .tab-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  
+
   .footer-top {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
@@ -75,12 +76,12 @@
   .logo-subtitle {
     font-size: 0.62rem;
   }
-  
+
   .hero-cta-group {
     flex-direction: column;
     width: 100%;
   }
-  
+
   .hero-cta-group .btn {
     width: 100%;
   }
@@ -105,17 +106,16 @@
     justify-content: center;
   }
 
-  
   .reception-banner {
     padding: 1.75rem 1.25rem;
     flex-direction: column;
     text-align: center;
   }
-  
+
   .reception-banner .btn {
     width: 100%;
   }
-  
+
   .footer-top {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -139,7 +139,7 @@
     width: 290px;
     right: -10px;
   }
-  
+
   .back-to-top {
     bottom: 1.25rem;
     left: 1.25rem;

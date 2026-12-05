@@ -2,7 +2,7 @@
    LOCALIZAÇÃO
    ========================================================================== */
 .location-section {
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 }
 
 .location-grid {
@@ -115,7 +115,7 @@
 
 .social-btn-bar:hover {
   background: var(--sunset-coral);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .location-map-card {
