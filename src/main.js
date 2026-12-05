@@ -7,10 +7,12 @@ import { initHeader } from './components/Header.js';
 import { initArena } from './components/Arena.js';
 import { initWhatsAppWidget } from './components/WhatsAppWidget.js';
 import { initModals } from './modules/modals.js';
+import { initAnalytics } from './modules/analytics.js';
 
 function init() {
   // O HTML já chega pronto: é pré-renderizado pelo plugin em vite.config.js
   // (em `npm run dev` e em `npm run build`). Aqui só ligamos a interatividade.
+  initAnalytics();
   initHeader();
   initArena();
   initModals();

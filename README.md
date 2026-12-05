@@ -97,6 +97,7 @@ laplaya_club/
 │   │   ├── reservations.js             # Opções, presets e mensagens do WhatsApp
 │   │   └── sports.js                   # Conteúdo das abas de modalidades
 │   ├── modules/
+│   │   ├── analytics.js                # track() único: Vercel Analytics + GA4 opcional
 │   │   ├── modals.js                   # Abrir/fechar modais, foco, Esc, formulários
 │   │   └── tabs.js                     # Abas acessíveis (clique + setas do teclado)
 │   ├── utils/
@@ -143,6 +144,23 @@ npm run dev
 Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 
 ---
+
+## 📈 Analytics e Conversão
+
+Configuração em `CONFIG.ANALYTICS` (`src/config.js`); código em `src/modules/analytics.js`.
+
+- **Vercel Web Analytics** (padrão): sem cookies, sem aviso de LGPD. Precisa ser ativado uma vez em *Vercel → projeto → Analytics → Enable*.
+- **Google Analytics 4** (opcional): preencha `ga4Id: 'G-XXXXXXXXXX'`. Começa com Consent Mode v2 negado (sem cookies) até existir um aviso de cookies.
+
+| Evento | Quando | Propriedades |
+| :--- | :--- | :--- |
+| `whatsapp_enviado` | **Conversão**: visitante foi para o WhatsApp | `origem` (agendamento, orcamento_evento, widget), `servico`, `tipo`, `assunto`, `pessoas` |
+| `modal_aberto` | Abriu agendamento, cardápio ou orçamento | `modal`, `preset`, `secao` |
+| `widget_whatsapp_aberto` | Abriu o botão flutuante | `secao` |
+| `aba_modalidade` | Trocou de modalidade na Arena | `modalidade` |
+| `link_externo` | Clicou em Instagram, Google Maps etc. | `destino`, `secao` |
+
+Nenhum dado pessoal (nome, empresa, telefone) é enviado. Isso é coberto por teste E2E.
 
 ## 📦 Scripts Disponíveis
 

@@ -31,6 +31,15 @@ export const CONFIG = {
     bar: ['Quarta a Sexta: 17h às 23h30', 'Sábado: 11h às 00h | Domingo: 11h às 21h']
   },
 
+  // Métricas de acesso e conversão (src/modules/analytics.js)
+  ANALYTICS: {
+    // Vercel Web Analytics: sem cookies. Ative em Vercel > projeto > Analytics.
+    vercel: true,
+    // Google Analytics 4 (opcional): cole o ID "G-XXXXXXXXXX" para ativar.
+    // Começa com consentimento negado (sem cookies) até existir o aviso de LGPD.
+    ga4Id: null
+  },
+
   // Fotos do site. Deixe null enquanto a foto não existir em /public/assets/img:
   // o site mostra um bloco de marca no lugar, sem gerar requisições 404.
   IMAGES: {
