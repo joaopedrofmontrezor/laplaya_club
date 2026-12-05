@@ -3,6 +3,7 @@
    ========================================================================== */
 import { CONFIG } from '../config.js';
 import { icon } from '../utils/html.js';
+import { formatSchedule } from '../utils/hours.js';
 
 export function renderLocation() {
   return `
@@ -36,11 +37,17 @@ export function renderLocation() {
                 <div class="hours-subgrid">
                   <div class="hour-item">
                     <strong>🎾 Arena / Aulas / Quadras:</strong>
-                    ${CONFIG.HOURS.arena.map(h => `<span>${h}</span>`).join('')}
+                    <span class="hours-badge" data-hours-status="arena"></span>
+                    ${formatSchedule(CONFIG.SCHEDULE.arena)
+                      .map(h => `<span>${h}</span>`)
+                      .join('')}
                   </div>
                   <div class="hour-item">
                     <strong>🍹 Na Areia Bar:</strong>
-                    ${CONFIG.HOURS.bar.map(h => `<span>${h}</span>`).join('')}
+                    <span class="hours-badge" data-hours-status="bar"></span>
+                    ${formatSchedule(CONFIG.SCHEDULE.bar)
+                      .map(h => `<span>${h}</span>`)
+                      .join('')}
                   </div>
                 </div>
               </div>

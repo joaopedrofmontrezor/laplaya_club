@@ -98,9 +98,11 @@ laplaya_club/
 │   │   └── sports.js                   # Conteúdo das abas de modalidades
 │   ├── modules/
 │   │   ├── analytics.js                # track() único: Vercel Analytics + GA4 opcional
+│   │   ├── hoursStatus.js              # Status "Aberto agora / Fechado" ao vivo (widget e Localização)
 │   │   ├── modals.js                   # Abrir/fechar modais, foco, Esc, formulários
 │   │   └── tabs.js                     # Abas acessíveis (clique + setas do teclado)
 │   ├── utils/
+│   │   ├── hours.js                    # Horários: aberto/fechado no fuso de SP e texto da agenda
 │   │   ├── html.js                     # escapeHtml, renderImage, icon + sprite SVG
 │   │   ├── icons.js                    # Ícones SVG usados no site (Font Awesome Free, CC BY 4.0)
 │   │   └── whatsapp.js                 # Montagem do link wa.me
@@ -145,6 +147,16 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 
 ---
 
+## 🕒 Horários e Status do Atendimento
+
+Os horários ficam só em `CONFIG.SCHEDULE` (`src/config.js`), por dia da semana (0 = domingo). A partir deles o site gera:
+
+- o texto da seção Localização ("Segunda a Sexta: 07h às 22h30"…), agrupando dias com o mesmo horário;
+- o status ao vivo no widget do WhatsApp e ao lado de cada horário: *Aberto agora · até 22h30*, *Fecha em breve*, *Fechado · abre amanhã às 07h*;
+- fora do horário, o widget avisa quando a recepção vai responder.
+
+O cálculo usa sempre o fuso de São Paulo e se atualiza a cada minuto. A recepção segue o horário da arena. Para mudar um horário (feriado, temporada), edite só o `SCHEDULE`.
+
 ## 📈 Analytics e Conversão
 
 Configuração em `CONFIG.ANALYTICS` (`src/config.js`); código em `src/modules/analytics.js`.
@@ -156,7 +168,7 @@ Configuração em `CONFIG.ANALYTICS` (`src/config.js`); código em `src/modules/
 
 | Evento | Quando | Propriedades |
 | :--- | :--- | :--- |
-| `whatsapp_enviado` | **Conversão**: visitante foi para o WhatsApp | `origem` (agendamento, orcamento_evento, widget), `servico`, `tipo`, `assunto`, `pessoas` |
+| `whatsapp_enviado` | **Conversão**: visitante foi para o WhatsApp | `origem` (agendamento, orcamento_evento, widget), `atendimento` (aberto, fechado), `servico`, `tipo`, `assunto`, `pessoas` |
 | `modal_aberto` | Abriu agendamento, cardápio ou orçamento | `modal`, `preset`, `secao` |
 | `widget_whatsapp_aberto` | Abriu o botão flutuante | `secao` |
 | `aba_modalidade` | Trocou de modalidade na Arena | `modalidade` |

@@ -7,6 +7,7 @@ import { RESERVATION_PRESETS, buildReservationMessage, buildEventMessage } from 
 import { openWhatsApp } from '../utils/whatsapp.js';
 import { initTabs } from './tabs.js';
 import { track, sectionOf } from './analytics.js';
+import { isReceptionOpen } from './hoursStatus.js';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), select, input, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -78,7 +79,12 @@ function initForms() {
       (service.value ? type : service).focus();
       return;
     }
-    track('whatsapp_enviado', { origem: 'agendamento', servico: service.value, tipo: type.value });
+    track('whatsapp_enviado', {
+      origem: 'agendamento',
+      servico: service.value,
+      tipo: type.value,
+      atendimento: isReceptionOpen() ? 'aberto' : 'fechado'
+    });
     openWhatsApp(
       buildReservationMessage({
         service: service.value,
@@ -102,7 +108,12 @@ function initForms() {
         name.focus();
         return;
       }
-      track('whatsapp_enviado', { origem: 'orcamento_evento', tipo: type.value, pessoas: people.value });
+      track('whatsapp_enviado', {
+        origem: 'orcamento_evento',
+        tipo: type.value,
+        pessoas: people.value,
+        atendimento: isReceptionOpen() ? 'aberto' : 'fechado'
+      });
       openWhatsApp(
         buildEventMessage({
           type: type.value,
