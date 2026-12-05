@@ -148,6 +148,24 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 
 | Comando | Descrição |
 | :--- | :--- |
+| `npm run dev` | Servidor local com Hot Reload |
+| `npm run build` | Build de produção em `dist/` (com HTML pré-renderizado) |
+| `npm run preview` | Prévia local do build de produção |
+| `npm run lint` / `lint:fix` | ESLint (verifica / corrige) |
+| `npm run format` / `format:check` | Prettier (formata / verifica) |
+| `npm run test:unit` | Testes unitários (`node --test`, sem navegador) |
+| `npm run test:e2e` | Testes E2E com Playwright em desktop e celular |
+| `npm run check` | Tudo acima, na ordem do CI. Rode antes de abrir um PR |
+
+### 🧪 Testes e CI
+
+- **Unitários (`tests/unit/`)**: presets do agendamento, mensagens do WhatsApp, link `wa.me`, e checagens no HTML gerado (um único `h1`, sem ids duplicados, sem `onclick`, `rel="noopener"`, todo ícone existe, todo `data-preset`/`data-modal` tem destino).
+- **E2E (`tests/e2e/`)**: rodam no build de produção, em Chrome desktop e Pixel 7. Cobrem modais (foco, Esc, Tab preso, clique fora), mensagens enviadas ao WhatsApp, cardápio, orçamento de evento, abas por teclado, menu mobile, widget flutuante, fontes/ícones locais e meta tags. Requisições externas são bloqueadas e `window.open` é interceptado, então nenhum WhatsApp é aberto de verdade.
+- **CI (`.github/workflows/ci.yml`)**: a cada PR e push na `main`, roda lint, formatação, unitários, build e E2E. Se o E2E falhar, o relatório do Playwright fica disponível como artefato da execução.
+
+Primeira vez rodando E2E localmente: `npx playwright install chromium`.
+
+--- | :--- |
 | `npm run dev` | Inicia o servidor local com Hot Reload rápido |
 | `npm run build` | Compila o bundle estático de produção para a pasta `dist/` |
 | `npm run preview` | Executa a prévia local da aplicação já compilada em modo produção |
@@ -156,7 +174,7 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 
 ## 📊 Métricas de Qualidade & Padrão de Engenharia
 
-- **JavaScript ES6+:** 100% modular, limpo, organizado em componentes funcionais.
+- **JavaScript ES6+:** modular, com ESLint e Prettier verificados no CI.
 - **Acessibilidade (a11y):** Marcações semânticas (`main`, `header`, `section`, `footer`), atributos `aria-expanded`, `aria-label`, foco visual e suporte a navegação por teclado.
 - **Performance:** HTML pré-renderizado no build (conteúdo visível sem esperar o JS), ~9 KB de JS, imagens com lazy loading, ícones SVG embutidos em sprite e fontes hospedadas no próprio site (Montserrat e Plus Jakarta Sans variáveis via `@fontsource-variable`, ~65 KB com preload). Nenhum CSS ou fonte de terceiros bloqueia a renderização.
 
