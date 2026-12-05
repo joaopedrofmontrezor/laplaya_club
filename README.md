@@ -114,7 +114,7 @@ laplaya_club/
 │   └── main.js                         # Liga a interatividade no navegador
 ├── index.html                          # Meta tags, JSON-LD e ponto de montagem
 ├── package.json                        # Dependências e scripts Vite
-├── vite.config.js                      # Vite + plugin de pré-renderização do HTML
+├── vite.config.js                      # Vite + pré-renderização do HTML + preload das fontes
 └── README.md                           # Documentação comercial e case study
 ```
 
@@ -158,7 +158,7 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 
 - **JavaScript ES6+:** 100% modular, limpo, organizado em componentes funcionais.
 - **Acessibilidade (a11y):** Marcações semânticas (`main`, `header`, `section`, `footer`), atributos `aria-expanded`, `aria-label`, foco visual e suporte a navegação por teclado.
-- **Performance:** HTML pré-renderizado no build (conteúdo visível sem esperar o JS), ~9 KB de JS, imagens com lazy loading, ícones SVG embutidos em sprite (sem CSS/fontes de ícones externos).
+- **Performance:** HTML pré-renderizado no build (conteúdo visível sem esperar o JS), ~9 KB de JS, imagens com lazy loading, ícones SVG embutidos em sprite e fontes hospedadas no próprio site (Montserrat e Plus Jakarta Sans variáveis via `@fontsource-variable`, ~65 KB com preload). Nenhum CSS ou fonte de terceiros bloqueia a renderização.
 
 ### 📸 Como adicionar as fotos reais
 Coloque os arquivos em `public/assets/img/` e preencha os caminhos em `CONFIG.IMAGES` (`src/config.js`). Enquanto um caminho for `null`, o site mostra um bloco com a identidade visual no lugar da foto.
