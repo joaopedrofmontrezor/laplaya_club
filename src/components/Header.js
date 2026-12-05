@@ -1,36 +1,43 @@
 /* ==========================================================================
    HEADER & NAVIGATION COMPONENT
    ========================================================================== */
+import { CONFIG } from '../config.js';
+import { icon } from '../utils/html.js';
+
+const NAV_LINKS = [
+  { href: '#inicio', label: 'Início', drawerLabel: 'Início', icon: 'fa-solid fa-house' },
+  { href: '#arena', label: 'A Arena & Esportes', drawerLabel: 'A Arena & Esportes', icon: 'fa-solid fa-volleyball' },
+  { href: '#bar', label: 'Na Areia Bar', drawerLabel: 'Na Areia Bar', icon: 'fa-solid fa-martini-glass-citrus' },
+  { href: '#programacao', label: 'Programação', drawerLabel: 'Programação & Sunsets', icon: 'fa-solid fa-calendar-days' },
+  { href: '#localizacao', label: 'Localização', drawerLabel: 'Localização & Contato', icon: 'fa-solid fa-location-dot' }
+];
 
 export function renderHeader() {
   return `
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
     <header class="header" id="header">
       <div class="container header-container">
-        <a href="#inicio" class="brand-logo" id="brand-logo-link">
-          <img src="assets/img/logo.png" alt="La Playa Club Logotipo Oficial" class="brand-logo-img">
+        <a href="#inicio" class="brand-logo" aria-label="La Playa Club - voltar ao início">
+          <img src="${CONFIG.IMAGES.logo}" alt="" class="brand-logo-img" width="48" height="48">
           <div class="logo-text">
             <span class="logo-title">LA PLAYA CLUB</span>
-            <span class="logo-subtitle"><i class="fa-solid fa-cocktail"></i> NA AREIA BAR</span>
+            <span class="logo-subtitle">${icon('fa-solid fa-martini-glass-citrus')} NA AREIA BAR</span>
           </div>
         </a>
 
-        <!-- Desktop Nav -->
-        <nav class="nav-menu" id="nav-menu">
+        <nav class="nav-menu" aria-label="Navegação principal">
           <ul class="nav-list">
-            <li class="nav-item"><a href="#inicio" class="nav-link active">Início</a></li>
-            <li class="nav-item"><a href="#arena" class="nav-link">A Arena & Esportes</a></li>
-            <li class="nav-item"><a href="#bar" class="nav-link">Na Areia Bar</a></li>
-            <li class="nav-item"><a href="#programacao" class="nav-link">Programação</a></li>
-            <li class="nav-item"><a href="#localizacao" class="nav-link">Localização</a></li>
+            ${NAV_LINKS.map((l, i) => `
+              <li class="nav-item"><a href="${l.href}" class="nav-link${i === 0 ? ' active' : ''}">${l.label}</a></li>`).join('')}
           </ul>
         </nav>
 
         <div class="header-actions">
-          <button class="btn btn-primary btn-header" id="btn-header-cta" onclick="openReservationModal('Geral')">
-            <i class="fa-brands fa-whatsapp"></i> Agendar / Reservar Quadra
+          <button type="button" class="btn btn-primary btn-header" data-action="reserve" data-preset="Geral">
+            ${icon('fa-brands fa-whatsapp')} Agendar / Reservar Quadra
           </button>
 
-          <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir Menu">
+          <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
             <span></span>
             <span></span>
             <span></span>
@@ -40,31 +47,28 @@ export function renderHeader() {
     </header>
 
     <!-- Mobile Drawer Menu -->
-    <div class="mobile-drawer" id="mobile-drawer">
+    <div class="mobile-drawer" id="mobile-drawer" aria-label="Menu" inert>
       <div class="drawer-header">
         <div class="brand-logo">
-          <img src="assets/img/logo.png" alt="La Playa Club Logo" class="brand-logo-img">
+          <img src="${CONFIG.IMAGES.logo}" alt="" class="brand-logo-img" width="48" height="48">
           <div class="logo-text">
             <span class="logo-title">LA PLAYA CLUB</span>
             <span class="logo-subtitle">NA AREIA BAR</span>
           </div>
         </div>
-        <button class="drawer-close" id="drawer-close" aria-label="Fechar Menu">&times;</button>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar menu">&times;</button>
       </div>
       <ul class="drawer-list">
-        <li><a href="#inicio" class="drawer-link"><i class="fa-solid fa-house"></i> Início</a></li>
-        <li><a href="#arena" class="drawer-link"><i class="fa-solid fa-volleyball"></i> A Arena & Esportes</a></li>
-        <li><a href="#bar" class="drawer-link"><i class="fa-solid fa-martini-glass-citrus"></i> Na Areia Bar</a></li>
-        <li><a href="#programacao" class="drawer-link"><i class="fa-solid fa-calendar-days"></i> Programação & Sunsets</a></li>
-        <li><a href="#localizacao" class="drawer-link"><i class="fa-solid fa-location-dot"></i> Localização & Contato</a></li>
+        ${NAV_LINKS.map(l => `
+          <li><a href="${l.href}" class="drawer-link">${icon(l.icon)} ${l.drawerLabel}</a></li>`).join('')}
       </ul>
       <div class="drawer-footer">
-        <button class="btn btn-primary btn-full" onclick="openReservationModal('Geral'); closeDrawer();">
-          <i class="fa-brands fa-whatsapp"></i> Agendar pelo WhatsApp
+        <button type="button" class="btn btn-primary btn-full" data-action="reserve" data-preset="Geral">
+          ${icon('fa-brands fa-whatsapp')} Agendar pelo WhatsApp
         </button>
         <div class="drawer-socials">
-          <a href="https://instagram.com/laplaya_club" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @laplaya_club</a>
-          <a href="https://instagram.com/_naareiabar" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @_naareiabar</a>
+          <a href="${CONFIG.INSTAGRAM_CLUB}" target="_blank" rel="noopener noreferrer">${icon('fa-brands fa-instagram')} ${CONFIG.INSTAGRAM_CLUB_HANDLE}</a>
+          <a href="${CONFIG.INSTAGRAM_BAR}" target="_blank" rel="noopener noreferrer">${icon('fa-brands fa-instagram')} ${CONFIG.INSTAGRAM_BAR_HANDLE}</a>
         </div>
       </div>
     </div>
@@ -74,44 +78,62 @@ export function renderHeader() {
 
 export function initHeader() {
   const header = document.getElementById('header');
-  if (header) {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-  }
-
   const hamburgerBtn = document.getElementById('hamburger-btn');
-  const drawerCloseBtn = document.getElementById('drawer-close');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-  const drawerBackdrop = document.getElementById('drawer-backdrop');
-  const drawerLinks = document.querySelectorAll('.drawer-link');
+  const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  if (!header || !drawer) return;
 
-  if (mobileDrawer) {
-    const openDrawer = () => {
-      mobileDrawer.classList.add('open');
-      if (drawerBackdrop) drawerBackdrop.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    };
+  const setDrawer = (open) => {
+    drawer.classList.toggle('open', open);
+    backdrop?.classList.toggle('active', open);
+    drawer.inert = !open;
+    hamburgerBtn?.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) drawer.querySelector('.drawer-close')?.focus();
+  };
+  const closeDrawer = () => {
+    if (!drawer.classList.contains('open')) return;
+    setDrawer(false);
+    hamburgerBtn?.focus();
+  };
 
-    const closeDrawer = () => {
-      mobileDrawer.classList.remove('open');
-      if (drawerBackdrop) drawerBackdrop.classList.remove('active');
-      document.body.style.overflow = '';
-    };
+  hamburgerBtn?.addEventListener('click', () => setDrawer(true));
+  document.getElementById('drawer-close')?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
+  drawer.addEventListener('click', (e) => {
+    if (e.target.closest('.drawer-link, [data-action]')) setDrawer(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
 
-    if (hamburgerBtn) hamburgerBtn.addEventListener('click', openDrawer);
-    if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
-    if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+  // Cabeçalho compacto ao rolar
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-    drawerLinks.forEach(link => {
-      link.addEventListener('click', closeDrawer);
+  initScrollSpy();
+}
+
+/** Destaca no menu a seção visível na tela. */
+function initScrollSpy() {
+  const links = [...document.querySelectorAll('.nav-link')];
+  const sections = links
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+  if (!sections.length || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(link => {
+        const active = link.getAttribute('href') === `#${entry.target.id}`;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
     });
+  }, { rootMargin: '-45% 0px -50% 0px' });
 
-    window.closeDrawer = closeDrawer;
-  }
+  sections.forEach(section => observer.observe(section));
 }

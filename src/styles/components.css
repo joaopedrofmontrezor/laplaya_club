@@ -305,13 +305,13 @@
   justify-content: center;
   padding: 1.5rem;
   opacity: 0;
-  visibility: hidden;
-  transition: all var(--transition-fast);
+  /* Exibição controlada pelo atributo [hidden] (display:none). Não usar
+     visibility aqui: com transition ela atrasa e impede o foco no modal. */
+  transition: opacity var(--transition-fast);
 }
 
 .modal-backdrop.active {
   opacity: 1;
-  visibility: visible;
 }
 
 .modal-container {
@@ -488,4 +488,14 @@
 .menu-item-info p {
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+.form-error {
+  margin: -0.25rem 0 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 107, 74, 0.12);
+  color: var(--sunset-coral-hover);
+  font-size: 0.85rem;
+  font-weight: 600;
 }

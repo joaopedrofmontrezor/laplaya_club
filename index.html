@@ -11,14 +11,46 @@
   <meta name="author" content="La Playa Club LTDA">
   
   <!-- Official Favicon -->
-  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo.png">
+  <link rel="canonical" href="https://laplaya-club.vercel.app/">
+  <meta name="theme-color" content="#0A192F">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://laplaya-club.vercel.app/">
   <meta property="og:title" content="La Playa Club & Na Areia Bar - Matão / SP">
   <meta property="og:description" content="Sua experiência pé na areia em Matão! Quadras de areia profissionais, aulas de futevôlei, locações, gastronomia artesanal, chope gelado e sunsets.">
-  <meta property="og:image" content="assets/img/logo.png">
+  <meta property="og:image" content="https://laplaya-club.vercel.app/assets/img/logo.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="La Playa Club & Na Areia Bar">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Dados estruturados (SEO local: Google Search / Maps) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsActivityLocation",
+    "name": "La Playa Club & Na Areia Bar",
+    "url": "https://laplaya-club.vercel.app/",
+    "logo": "https://laplaya-club.vercel.app/assets/img/logo.png",
+    "image": "https://laplaya-club.vercel.app/assets/img/logo.png",
+    "telephone": "+55-16-99964-1866",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Baldan, 3050 - Residencial das Acácias",
+      "addressLocality": "Matão",
+      "addressRegion": "SP",
+      "postalCode": "15990-536",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "22:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "07:00", "closes": "20:00" }
+    ],
+    "sameAs": ["https://instagram.com/laplaya_club", "https://instagram.com/_naareiabar"]
+  }
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,10 +62,10 @@
 </head>
 <body>
 
-  <!-- Modular App Mount Root -->
+  <!-- Conteúdo pré-renderizado no build (vite.config.js) -->
   <div id="app"></div>
 
   <!-- Entry JavaScript Module -->
-  <script type="module" src="src/main.js"></script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

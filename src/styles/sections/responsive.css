@@ -1,0 +1,149 @@
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES (DESKTOP TO MOBILE)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-map-card {
+    min-height: 340px;
+  }
+
+  .map-wrapper {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 992px) {
+  .nav-menu, .btn-header {
+    display: none;
+  }
+  
+  .hamburger-btn {
+    display: flex;
+  }
+  
+  .hero-stats-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    margin-top: 2.5rem;
+  }
+  
+  .stat-divider {
+    display: none;
+  }
+  
+  .tab-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 7rem 0 3.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.98rem;
+  }
+
+  .brand-logo-img {
+    height: 40px;
+  }
+
+  .logo-title {
+    font-size: 1rem;
+  }
+
+  .logo-subtitle {
+    font-size: 0.62rem;
+  }
+  
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .hero-badges-grid {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-badge-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sports-tabs-header {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sports-tabs-header .tab-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  
+  .reception-banner {
+    padding: 1.75rem 1.25rem;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .reception-banner .btn {
+    width: 100%;
+  }
+  
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .agenda-social-btns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .agenda-social-btns .btn {
+    width: 100%;
+  }
+
+  .whatsapp-floating-wrapper {
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .whatsapp-popover {
+    width: 290px;
+    right: -10px;
+  }
+  
+  .back-to-top {
+    bottom: 1.25rem;
+    left: 1.25rem;
+    width: 44px;
+    height: 44px;
+  }
+}

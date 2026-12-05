@@ -1,0 +1,125 @@
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  background-color: var(--navy-dark);
+  color: #FFFFFF;
+  padding: 4.5rem 0 2rem;
+  border-top: 1px solid var(--border-glass);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
+  gap: 2.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.footer-desc {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  opacity: 0.75;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+.footer-nav-col h2 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--sand-gold);
+  margin-bottom: 1.1rem;
+}
+
+.footer-nav-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-nav-col a {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  opacity: 0.8;
+}
+
+.footer-nav-col a:hover {
+  opacity: 1;
+  color: var(--sunset-coral);
+}
+
+.footer-nav-col p {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  opacity: 0.8;
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-social-row {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.footer-social-row a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+}
+
+.footer-social-row a:hover {
+  background: var(--sunset-coral);
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  opacity: 0.75;
+}
+
+.footer-legal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.footer-cnpj {
+  font-size: 0.78rem;
+  color: var(--sand-gold);
+}
+
+.footer-link-btn {
+  padding: 0;
+  font-size: 0.88rem;
+  color: var(--text-light);
+  opacity: 0.8;
+  text-align: left;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.footer-link-btn:hover {
+  opacity: 1;
+  color: var(--sunset-coral);
+}
+
+.footer-nav-col p .footer-link-btn {
+  opacity: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}

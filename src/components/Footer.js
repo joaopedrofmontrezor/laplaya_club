@@ -1,6 +1,18 @@
 /* ==========================================================================
    FOOTER COMPONENT
    ========================================================================== */
+import { CONFIG } from '../config.js';
+import { icon } from '../utils/html.js';
+
+const FOOTER_NAV = [
+  ['#inicio', 'Início'],
+  ['#arena', 'A Arena & Esportes'],
+  ['#bar', 'Na Areia Bar'],
+  ['#programacao', 'Programação & Sunsets'],
+  ['#localizacao', 'Localização']
+];
+
+const FOOTER_SPORTS = ['Beach Tennis', 'Futevôlei', 'Vôlei de Praia', 'Day Use'];
 
 export function renderFooter() {
   return `
@@ -9,53 +21,46 @@ export function renderFooter() {
         <div class="footer-top">
           <div class="footer-brand">
             <div class="brand-logo">
-              <img src="assets/img/logo.png" alt="La Playa Club" class="brand-logo-img">
+              <img src="${CONFIG.IMAGES.logo}" alt="" class="brand-logo-img" width="48" height="48" loading="lazy">
               <div class="logo-text">
                 <span class="logo-title">LA PLAYA CLUB</span>
                 <span class="logo-subtitle">NA AREIA BAR</span>
               </div>
             </div>
             <p class="footer-desc">
-              Seu complexo esportivo e gastronômico pé na areia em Matão - SP. Aulas de futevôlei, locações de quadras, drinks autorais, chope trincando e os melhores sunsets.
+              Seu complexo esportivo e gastronômico pé na areia em ${CONFIG.ADDRESS_CITY}. Aulas de futevôlei, locações de quadras, drinks autorais, chope trincando e os melhores sunsets.
             </p>
           </div>
 
-          <div class="footer-nav-col">
-            <h5>Navegação</h5>
+          <nav class="footer-nav-col" aria-label="Navegação do rodapé">
+            <h2>Navegação</h2>
             <ul>
-              <li><a href="#inicio">Início</a></li>
-              <li><a href="#arena">A Arena & Esportes</a></li>
-              <li><a href="#bar">Na Areia Bar</a></li>
-              <li><a href="#programacao">Programação & Sunsets</a></li>
-              <li><a href="#localizacao">Localização</a></li>
+              ${FOOTER_NAV.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}
+            </ul>
+          </nav>
+
+          <div class="footer-nav-col">
+            <h2>Esportes</h2>
+            <ul>
+              ${FOOTER_SPORTS.map(s => `<li><button type="button" class="footer-link-btn" data-action="reserve" data-preset="${s}">${s}</button></li>`).join('')}
             </ul>
           </div>
 
           <div class="footer-nav-col">
-            <h5>Esportes</h5>
-            <ul>
-              <li><a href="javascript:void(0)" onclick="openReservationModal('Beach Tennis')">Beach Tennis</a></li>
-              <li><a href="javascript:void(0)" onclick="openReservationModal('Futevôlei')">Futevôlei</a></li>
-              <li><a href="javascript:void(0)" onclick="openReservationModal('Vôlei de Praia')">Vôlei de Praia</a></li>
-              <li><a href="javascript:void(0)" onclick="openReservationModal('Day Use')">Day Use</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-nav-col">
-            <h5>Contato Rápido</h5>
-            <p><i class="fa-solid fa-location-dot"></i> Av. Baldan, 3050 - Matão/SP</p>
-            <p><i class="fa-brands fa-whatsapp"></i> Atendimento via WhatsApp</p>
+            <h2>Contato Rápido</h2>
+            <p>${icon('fa-solid fa-location-dot')} Av. Baldan, 3050 - Matão/SP</p>
+            <p><button type="button" class="footer-link-btn" data-action="reserve" data-preset="Geral">${icon('fa-brands fa-whatsapp')} Atendimento via WhatsApp</button></p>
             <div class="footer-social-row">
-              <a href="https://instagram.com/laplaya_club" target="_blank" aria-label="Instagram La Playa Club"><i class="fa-brands fa-instagram"></i></a>
-              <a href="https://instagram.com/_naareiabar" target="_blank" aria-label="Instagram Na Areia Bar"><i class="fa-brands fa-instagram"></i></a>
+              <a href="${CONFIG.INSTAGRAM_CLUB}" target="_blank" rel="noopener noreferrer" aria-label="Instagram La Playa Club">${icon('fa-brands fa-instagram')}</a>
+              <a href="${CONFIG.INSTAGRAM_BAR}" target="_blank" rel="noopener noreferrer" aria-label="Instagram Na Areia Bar">${icon('fa-brands fa-instagram')}</a>
             </div>
           </div>
         </div>
 
         <div class="footer-bottom">
           <div class="footer-legal">
-            <span>&copy; <span id="current-year">2026</span> La Playa Club & Na Areia Bar. Todos os direitos reservados.</span>
-            <span class="footer-cnpj">CNPJ: 47.479.182/0001-99 | La Playa Club LTDA</span>
+            <span>&copy; <span id="current-year">${new Date().getFullYear()}</span> La Playa Club & Na Areia Bar. Todos os direitos reservados.</span>
+            <span class="footer-cnpj">CNPJ: ${CONFIG.CNPJ} | ${CONFIG.COMPANY_NAME}</span>
           </div>
         </div>
       </div>
